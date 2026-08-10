@@ -135,7 +135,7 @@ export function OrderFlow({ productKey }: OrderFlowProps) {
   return (
     <div className="mx-auto max-w-[860px] space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">{product.name} 주문</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">{product.name} 주문</h1>
         <p className="mt-2 text-sm text-muted">{product.description}</p>
       </div>
 
@@ -180,7 +180,7 @@ export function OrderFlow({ productKey }: OrderFlowProps) {
         <section className="rounded-md border border-line bg-surface p-5 shadow-card">
           <h2 className="text-lg font-bold text-ink">주문 확인</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <InfoBox label="구매자" value={role === "personal" ? "홍O민 개인회원" : "촬영몬스튜디오 기업회원"} />
+            <InfoBox label="구매자" value={role === "personal" ? "홍O민 개인회원" : "CLIPBee 스튜디오 기업회원"} />
             <InfoBox label="결제수단" value="테스트 결제" />
           </div>
           <div className="mt-5 overflow-hidden rounded-md border border-line">
@@ -208,7 +208,7 @@ export function OrderFlow({ productKey }: OrderFlowProps) {
       {step === 2 ? (
         <section className="rounded-md border border-line bg-surface p-6 text-center shadow-card">
           <CheckCircle2 aria-hidden className="mx-auto h-12 w-12 text-success" />
-          <h2 className="mt-4 text-2xl font-black text-ink">결제가 완료되었습니다</h2>
+          <h2 className="mt-4 text-2xl font-bold text-ink">결제가 완료되었습니다</h2>
           <p className="mt-2 text-sm text-muted">
             {product.name} · {selected.label} · {formatKrw(selected.amount)}
           </p>
@@ -246,7 +246,7 @@ function GuardCard({ title, description, href, action, onClick }: { title: strin
   return (
     <div className="mx-auto max-w-[520px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
       <AlertTriangle aria-hidden className="mx-auto h-10 w-10 text-warning" />
-      <h1 className="mt-4 text-2xl font-black text-ink">{title}</h1>
+      <h1 className="mt-4 text-2xl font-bold text-ink">{title}</h1>
       <p className="mt-2 text-sm text-muted">{description}</p>
       <Link href={href} onClick={onClick} className="mt-6 inline-flex h-10 items-center justify-center rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-dark">
         {action}

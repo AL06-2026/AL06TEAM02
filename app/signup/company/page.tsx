@@ -41,7 +41,7 @@ export default function CompanySignupPage() {
         <div className="mt-4 flex justify-center">
           <Badge label="미인증" tone="warning" />
         </div>
-        <h1 className="mt-3 text-2xl font-black text-ink">기업회원 가입이 완료되었습니다</h1>
+        <h1 className="mt-3 text-2xl font-bold text-ink">기업회원 가입이 완료되었습니다</h1>
         <p className="mt-2 text-sm text-muted">공고 등록과 유료 상품 이용에는 기업 인증이 필요합니다.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/mypage/verification" className={linkPrimaryClass}>
@@ -58,7 +58,7 @@ export default function CompanySignupPage() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-[760px] space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">기업회원 가입</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">기업회원 가입</h1>
         <p className="mt-2 text-sm text-muted">공고 등록과 지원자 관리를 위한 정보를 입력합니다.</p>
       </div>
 

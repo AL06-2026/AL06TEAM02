@@ -1,4 +1,4 @@
-# 촬영몬 UI 컴포넌트 명세
+# CLIPBee UI 컴포넌트 명세
 
 작성일: 2026-07-06
 기준 문서: `design.md`(색상/타이포), `wireframe.md`(사용 위치), `architecture.md`(2장 컴포넌트 구조)
@@ -9,19 +9,19 @@
 ### 1.1 색상
 
 `design.md` 3.1 그대로 Tailwind 토큰으로 등록:
-`primary #F97316` / `primary-dark #C2410C` / `accent #2563EB` / `success #10B981` / `warning #F59E0B` / `danger #EF4444` / `ink #111827` / `muted #6B7280` / `line #E5E7EB` / `surface #FFFFFF` / `page #F8FAFC`
+`primary #1276B1` / `primary-dark #0D5E8E` / `accent #DFFE17` / `success #10B981` / `warning #F59E0B` / `danger #EF4444` / `ink #111827` / `muted #6B7280` / `line #E5E7EB` / `surface #FFFFFF` / `page #F8FAFC`
 
 추가 파생 토큰 (배지/알림 배경용 연한 색):
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| primary-soft | `#FFF7ED` | Primary 배지 배경, 선택 칩 배경 |
-| accent-soft | `#EFF6FF` | 프리미엄/추천 배지 배경 |
+| primary-soft | `#EDF7FB` | Primary 배지 배경, 선택 칩 배경 |
+| accent-soft | `#F7FCD8` | Accent의 연한 보조 배경 |
 | success-soft | `#ECFDF5` | 인증완료/상시채용 배지 배경 |
 | warning-soft | `#FFFBEB` | 심사중/공지 배지 배경 |
 | danger-soft | `#FEF2F2` | 마감/반려 배지 배경 |
 
-배지는 `soft 배경 + 본색 텍스트` 조합을 기본으로 한다 (색약 대비 확보).
+배지는 `soft 배경 + 본색 텍스트` 조합을 기본으로 한다. 단, Accent Lime 배지는 `accent 배경 + ink 텍스트`를 사용해 명도 대비를 확보한다.
 
 ### 1.2 간격 (spacing 스케일)
 
@@ -186,8 +186,8 @@ PC 우측 하단 고정 56px 원형(채팅 아이콘) → 클릭 시 카카오 �
 
 | 컴포넌트 | 요점 |
 | --- | --- |
-| Header (PC) | 유틸 바 36px + GNB 52px + primary 라인. sticky 아님(원본 답습), 검색만 GNB 우측 |
-| MobileHeader | 56px 고정(sticky) + 검색 44px + 탭 44px. 스크롤 시 탭까지 고정 |
+| Header (PC) | 유틸 바 36px 좌측 CLIPBee 워드마크 + GNB 52px + primary 라인. sticky 아님, 검색만 GNB 우측 |
+| MobileHeader | 56px 중앙 CLIPBee 워드마크(sticky) + 검색 44px + 탭 44px. 스크롤 시 탭까지 고정 |
 | SideBar | 220px. 로그인 박스(비로그인) 또는 활동 요약(로그인) + 카테고리 아코디언 |
 | LoginBox | 사이드/메인 공용. 개인·기업 라디오 + 아이디/비번 + 로그인 + 카카오 + 링크 3개 |
 | Footer | PC 2단(링크 행 + 사업자 정보), 모바일 축약 1단 + [PC버전] 버튼 위 배치 |

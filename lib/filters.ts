@@ -147,6 +147,30 @@ export const EQUIPMENT_OPTIONS = [
   "스튜디오 보유",
 ] as const;
 
+export const EDITING_CATEGORIES = [
+  "영상촬영.편집",
+  "유튜브채널",
+  "AI",
+  "광고.홍보",
+  "애니.모션",
+  "3D·VR",
+  "썸네일",
+  "숏츠",
+] as const;
+
+export const EDITING_TOOL_OPTIONS = [
+  "프리미어프로",
+  "에프터이펙트",
+  "파이널컷",
+  "베가스",
+  "파워디렉터",
+  "포토샵",
+  "일러스트",
+  "Blender",
+  "Maya",
+  "DaVinci Resolve",
+] as const;
+
 export const CAREER_OPTIONS = ["신입", "1년 이상", "3년 이상", "5년 이상", "10년 이상", "경력무관"] as const;
 
 export const JOB_SORT_OPTIONS = [
@@ -171,6 +195,10 @@ interface JobFilterable {
   subwayArea?: string;
   careerLevel: string;
   equipment: string[];
+  editingTools?: string[];
+  shootingCategories?: string[];
+  employmentType: string;
+  payType: string;
   payAmount: string;
   deadline?: string;
   isPremium: boolean;
@@ -187,6 +215,8 @@ interface ProfileFilterable {
   region: string;
   categories: string[];
   equipment: string[];
+  editingTools?: string[];
+  shootingCategories?: string[];
   desiredPay: string;
   careerYears: number;
   gender?: string;
@@ -230,6 +260,10 @@ export function filterJobPostings<T extends JobFilterable>(items: T[], paramsInp
   const career = params.get("career") ?? "";
   const includeAnyCareer = params.get("includeAnyCareer") === "1";
   const equipment = getParamValues(params, "equipment");
+  const editingTools = getParamValues(params, "editingTools");
+  const shootingCategories = getParamValues(params, "shootingCategories");
+  const employmentType = params.get("employmentType") ?? "";
+  const payType = params.get("pay") ?? "";
   const query = (params.get("q") ?? "").trim();
   const scope = params.get("scope") ?? "all";
 
@@ -238,7 +272,11 @@ export function filterJobPostings<T extends JobFilterable>(items: T[], paramsInp
     if (regions.length > 0 && !regions.some((region) => job.region.includes(region))) return false;
     if (subways.length > 0 && !subways.some((subway) => job.subwayArea === subway)) return false;
     if (equipment.length > 0 && !equipment.some((item) => job.equipment.includes(item))) return false;
+    if (editingTools.length > 0 && !editingTools.some((item) => job.editingTools?.includes(item))) return false;
+    if (shootingCategories.length > 0 && !shootingCategories.some((item) => job.shootingCategories?.includes(item))) return false;
     if (career && job.careerLevel !== career && !(includeAnyCareer && job.careerLevel === "경력무관")) return false;
+    if (employmentType && job.employmentType !== employmentType) return false;
+    if (payType && job.payType !== payType) return false;
     if (!query) return true;
 
     if (scope === "company") return textIncludes(job.companyName, query);
@@ -251,6 +289,8 @@ export function filterJobPostings<T extends JobFilterable>(items: T[], paramsInp
       job.payAmount,
       job.description,
       ...job.equipment,
+      ...(job.editingTools ?? []),
+      ...(job.shootingCategories ?? []),
     ].some((value) => textIncludes(value, query));
   });
 }
@@ -299,6 +339,8 @@ export function filterShooterProfiles<T extends ProfileFilterable>(items: T[], p
       profile.intro,
       ...profile.categories,
       ...profile.equipment,
+      ...(profile.editingTools ?? []),
+      ...(profile.shootingCategories ?? []),
     ].some((value) => textIncludes(value, query));
   });
 }

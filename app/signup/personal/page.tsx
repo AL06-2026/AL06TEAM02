@@ -42,11 +42,14 @@ export default function PersonalSignupPage() {
     return (
       <div className="mx-auto max-w-[560px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
         <CheckCircle2 aria-hidden className="mx-auto h-12 w-12 text-success" />
-        <h1 className="mt-4 text-2xl font-black text-ink">개인회원 가입이 완료되었습니다</h1>
+        <h1 className="mt-4 text-2xl font-bold text-ink">개인회원 가입이 완료되었습니다</h1>
         <p className="mt-2 text-sm text-muted">프로필을 등록하면 제안을 받을 수 있습니다.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/profiles/new" className={linkPrimaryClass}>
-            프로필 등록
+            촬영자 프로필 등록
+          </Link>
+          <Link href="/editor-profiles/new" className={linkSecondaryClass}>
+            편집자 프로필 등록
           </Link>
           <Link href="/" className={linkSecondaryClass}>
             나중에
@@ -59,7 +62,7 @@ export default function PersonalSignupPage() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-[720px] space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">개인회원 가입</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">개인회원 가입</h1>
         <p className="mt-2 text-sm text-muted">촬영자 활동에 필요한 기본 정보를 입력합니다.</p>
       </div>
 

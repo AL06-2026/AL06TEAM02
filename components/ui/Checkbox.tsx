@@ -14,7 +14,7 @@ export function Checkbox({ label, helperText, className, id, ...props }: Checkbo
       <input
         id={checkboxId}
         type="checkbox"
-        className="mt-0.5 h-4 w-4 rounded-sm border-line text-primary focus:ring-2 focus:ring-primary/25 focus:ring-offset-2"
+        className="mt-0.5 h-[18px] w-[18px] rounded-[5px] border-line-strong text-primary transition focus:ring-4 focus:ring-primary/[.12] focus:ring-offset-0"
         {...props}
       />
       <span>

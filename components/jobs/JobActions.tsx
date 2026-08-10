@@ -44,11 +44,12 @@ export function JobScrapButton({ jobId, iconOnly = false }: { jobId: number; ico
       <Button
         variant={scrapped ? "primary" : "secondary"}
         size={iconOnly ? "bar" : "md"}
+        iconOnly={iconOnly}
+        aria-label={iconOnly ? "스크랩" : undefined}
         onClick={toggle}
-        className={cn(iconOnly && "w-[56px] px-0")}
-        leftIcon={<Bookmark aria-hidden className="h-4 w-4" />}
+        leftIcon={iconOnly ? undefined : <Bookmark aria-hidden className="h-4 w-4" />}
       >
-        {iconOnly ? <span className="sr-only">스크랩</span> : scrapped ? "스크랩됨" : "스크랩"}
+        {iconOnly ? <Bookmark aria-hidden className="h-4 w-4" /> : scrapped ? "스크랩됨" : "스크랩"}
       </Button>
       <GateModal type="login" open={gateOpen} onClose={() => setGateOpen(false)} />
     </>

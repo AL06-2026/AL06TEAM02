@@ -70,7 +70,7 @@ function AdminPageFrame({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-ink">{title}</h1>
+          <h1 className="text-2xl font-bold text-ink">{title}</h1>
           <div className="mt-3 flex flex-wrap gap-2">
             {chips.map((chip) => (
               <span key={chip.label} className={cn("rounded-sm px-3 py-1.5 text-sm font-bold", chipClass(chip.tone))}>
@@ -98,7 +98,7 @@ function DetailShell({ title, children, actions }: { title: string; children: Re
     <div className="flex min-h-full flex-col">
       <div className="border-b border-line px-5 py-4">
         <p className="text-xs font-bold text-muted">상세 패널</p>
-        <h2 className="mt-1 text-xl font-black text-ink">{title}</h2>
+        <h2 className="mt-1 text-xl font-bold text-ink">{title}</h2>
       </div>
       <div className="flex-1 space-y-5 p-5">{children}</div>
       {actions ? <div className="sticky bottom-0 border-t border-line bg-surface p-4">{actions}</div> : null}
@@ -211,7 +211,7 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-ink">관리자 대시보드</h1>
+        <h1 className="text-2xl font-bold text-ink">관리자 대시보드</h1>
         <p className="mt-1 text-sm text-muted">오늘 처리해야 할 심사와 운영 항목입니다.</p>
       </div>
       <section className="grid gap-3 md:grid-cols-5">
@@ -224,7 +224,7 @@ export function AdminDashboard() {
                 <ArrowRight aria-hidden className="h-4 w-4 text-muted" />
               </div>
               <p className="mt-4 text-sm font-bold text-muted">{card.label}</p>
-              <p className="mt-1 text-3xl font-black text-ink">{card.value}</p>
+              <p className="mt-1 text-3xl font-bold text-ink">{card.value}</p>
             </Link>
           );
         })}
@@ -267,7 +267,7 @@ function TodayChip({ label, value }: { label: string; value: string | number }) 
   return (
     <div className="rounded-md border border-line bg-surface px-4 py-3 shadow-card">
       <p className="text-xs font-bold text-muted">{label}</p>
-      <p className="mt-1 text-lg font-black text-ink">{value}</p>
+      <p className="mt-1 text-lg font-bold text-ink">{value}</p>
     </div>
   );
 }
@@ -275,7 +275,7 @@ function TodayChip({ label, value }: { label: string; value: string | number }) 
 function RecentPanel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="rounded-md border border-line bg-surface p-4 shadow-card">
-      <h2 className="text-lg font-black text-ink">{title}</h2>
+      <h2 className="text-lg font-bold text-ink">{title}</h2>
       <div className="mt-4 grid gap-2">{children}</div>
     </div>
   );
@@ -380,16 +380,16 @@ export function AdminVerificationsPage() {
           >
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-2">
               <section className="rounded-md border border-line p-4">
-                <h3 className="font-black text-ink">가입 정보</h3>
+                <h3 className="font-bold text-ink">가입 정보</h3>
                 <InfoGrid rows={[["회사명", selected.companyName], ["대표자", selected.ceoName], ["사업자번호", selected.bizNumber], ["이메일", selected.email]]} />
               </section>
               <section className="rounded-md border border-line p-4">
-                <h3 className="font-black text-ink">제출 서류</h3>
+                <h3 className="font-bold text-ink">제출 서류</h3>
                 <div className="mt-3 flex min-h-40 items-center justify-center rounded-md border border-dashed border-line bg-page text-sm font-bold text-muted">서류 미리보기</div>
               </section>
             </div>
             <section>
-              <h3 className="font-black text-ink">체크리스트</h3>
+              <h3 className="font-bold text-ink">체크리스트</h3>
               <div className="mt-3 grid gap-2">
                 {["3개월 이내 발급", "회사명 일치", "대표자 일치", "사업자번호 일치"].map((item) => <Checkbox key={item} label={item} />)}
               </div>
@@ -493,7 +493,7 @@ export function AdminJobsPage() {
           >
             <InfoGrid rows={[["기업", selected.companyName], ["인증 상태", companyMembers.find((company) => company.companyName === selected.companyName)?.verifyStatus ?? "인증완료"], ["분야", selected.category], ["급여", selected.payAmount], ["마감", selected.deadline ?? selected.deadlineType]]} />
             <section>
-              <h3 className="font-black text-ink">공고 전문 미리보기</h3>
+              <h3 className="font-bold text-ink">공고 전문 미리보기</h3>
               <div className="mt-3 rounded-md border border-line bg-page p-4 text-sm leading-7 text-ink">
                 <p className="font-bold">{selected.title}</p>
                 <p className="mt-2">{selected.description}</p>
@@ -501,7 +501,7 @@ export function AdminJobsPage() {
               </div>
             </section>
             <section>
-              <h3 className="font-black text-ink">점검 포인트</h3>
+              <h3 className="font-bold text-ink">점검 포인트</h3>
               <div className="mt-3 flex flex-wrap gap-2">
                 {["불건전", "저단가", "연락처 오기재", "광고성"].map((item) => <Badge key={item} label={item} tone="muted" />)}
               </div>
@@ -599,7 +599,7 @@ export function AdminProfilesPage() {
           >
             <InfoGrid rows={[["촬영자", selected.maskedName], ["연락처", selected.phone], ["이메일", selected.email], ["지역", selected.region], ["단가", selected.desiredPay]]} />
             <section>
-              <h3 className="font-black text-ink">프로필 전문</h3>
+              <h3 className="font-bold text-ink">프로필 전문</h3>
               <div className="mt-3 rounded-md border border-line bg-page p-4 text-sm leading-7 text-ink">
                 <p>{selected.careerHistory.join(" / ")}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -608,7 +608,7 @@ export function AdminProfilesPage() {
               </div>
             </section>
             <section>
-              <h3 className="font-black text-ink">포트폴리오 썸네일</h3>
+              <h3 className="font-bold text-ink">포트폴리오 썸네일</h3>
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {selected.portfolioImages.slice(0, 6).map((src, index) => (
                   <div key={`${src}-${index}`} className="relative aspect-[4/3] overflow-hidden rounded-sm bg-page">
@@ -716,14 +716,14 @@ export function AdminReportsPage() {
           >
             <InfoGrid rows={[["상태", <Badge key="badge" label={selected.status} />], ["대상 유형", selected.targetType], ["신고자", selected.reporter], ["접수일", formatDate(selected.receivedAt)], ["누적 신고", `${cumulative}건`]]} />
             <section>
-              <h3 className="font-black text-ink">신고 전문</h3>
+              <h3 className="font-bold text-ink">신고 전문</h3>
               <div className="mt-3 rounded-md border border-line bg-page p-4 text-sm leading-7 text-ink">
                 <p className="font-bold">{selected.reason}</p>
                 <p className="mt-2">{selected.detail || "상세 내용 없음"}</p>
               </div>
             </section>
             <section>
-              <h3 className="font-black text-ink">대상 미리보기</h3>
+              <h3 className="font-bold text-ink">대상 미리보기</h3>
               <Link href={selected.targetUrl} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-primary">
                 {selected.targetTitle}
                 <ExternalLink aria-hidden className="h-4 w-4" />
@@ -755,7 +755,7 @@ export function AdminStorePlaceholder() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-black text-ink">스토어 검수</h1>
+        <h1 className="text-2xl font-bold text-ink">스토어 검수</h1>
         <p className="mt-1 text-sm text-muted">admin-design.md 6장 기준 2차 범위입니다.</p>
       </div>
       <EmptyState title="스토어 검수 화면은 2차 오픈 예정입니다" className="rounded-md border border-line bg-surface shadow-card" />

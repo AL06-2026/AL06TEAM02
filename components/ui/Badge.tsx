@@ -45,12 +45,12 @@ const statusTone: Record<string, BadgeTone> = {
 };
 
 const toneClass: Record<BadgeTone, string> = {
-  accent: "bg-accent-soft text-accent",
-  success: "bg-success-soft text-success",
-  warning: "bg-warning-soft text-warning",
-  danger: "bg-danger-soft text-danger",
-  primary: "bg-primary-soft text-primary",
-  muted: "bg-page text-muted",
+  accent: "bg-accent text-ink ring-black/10",
+  success: "bg-success-soft text-success ring-success/15",
+  warning: "bg-warning-soft text-warning ring-warning/15",
+  danger: "bg-danger-soft text-danger ring-danger/15",
+  primary: "bg-primary-soft text-primary ring-primary/15",
+  muted: "bg-page text-muted ring-line-strong/70",
 };
 
 export function Badge({ label, tone, className, ...props }: BadgeProps) {
@@ -59,8 +59,8 @@ export function Badge({ label, tone, className, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex max-w-full items-center rounded-sm px-2 py-0.5 text-xs font-semibold leading-5",
-        "whitespace-nowrap",
+        "inline-flex max-w-full items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold leading-5",
+        "whitespace-nowrap ring-1 ring-inset",
         toneClass[resolvedTone],
         className,
       )}
@@ -72,8 +72,11 @@ export function Badge({ label, tone, className, ...props }: BadgeProps) {
 }
 
 export function BadgeList({ labels, max = 4 }: { labels: BadgeLabel[]; max?: number }) {
-  const visible = labels.slice(0, max);
-  const rest = labels.length - visible.length;
+  // 분야·장비 목록은 서로 다른 필드에서 합쳐지므로 같은 값이 중복될 수 있습니다.
+  // 중복을 걸러야 배지가 두 번 노출되지 않고 React key 충돌도 생기지 않습니다.
+  const unique = Array.from(new Set(labels));
+  const visible = unique.slice(0, max);
+  const rest = unique.length - visible.length;
 
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-1.5">

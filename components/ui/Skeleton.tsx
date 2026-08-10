@@ -7,7 +7,7 @@ interface SkeletonProps {
 }
 
 function Bar({ className }: { className?: string }) {
-  return <div className={cn("skeleton-shimmer rounded-sm bg-line", className)} />;
+  return <div className={cn("skeleton-shimmer rounded-[10px] bg-line", className)} />;
 }
 
 export function Skeleton({ variant = "card", count = 1, className }: SkeletonProps) {

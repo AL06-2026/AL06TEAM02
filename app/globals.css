@@ -3,19 +3,72 @@
 @tailwind utilities;
 
 :root {
-  color: #111827;
-  background: #F8FAFC;
+  color: #101828;
+  background: #F7F8FA;
+  --header-shadow: 0 1px 0 rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .04);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   font-family: "Pretendard Variable", "Noto Sans KR", system-ui, sans-serif;
-  background: #F8FAFC;
+  background: #F7F8FA;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.022em;
+}
+
+::selection {
+  background: #1276B1;
+  color: #FFFFFF;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  border-radius: 1px;
+  opacity: 0.45;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s cubic-bezier(.16, 1, .3, 1);
+}
+
+details[open] > summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
 }
 
 button,
@@ -23,6 +76,11 @@ input,
 select,
 textarea {
   font: inherit;
+  letter-spacing: inherit;
+}
+
+:focus-visible {
+  outline: none;
 }
 
 .pc-layout-shell {
@@ -63,6 +121,28 @@ html[data-view-mode="desktop"] .mobile-layout-shell {
   display: none;
 }
 
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-clip: padding-box;
+    background-color: #D6DAE1;
+    border: 3px solid transparent;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #B9BFC9;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
 @keyframes shootmon-shimmer {
   0% {
     background-position: 100% 0;
@@ -75,7 +155,18 @@ html[data-view-mode="desktop"] .mobile-layout-shell {
 
 .skeleton-shimmer {
   min-height: 1rem;
-  background-image: linear-gradient(90deg, #E5E7EB 0%, #F8FAFC 45%, #E5E7EB 100%);
+  background-image: linear-gradient(90deg, #EDEFF3 0%, #F7F8FA 45%, #EDEFF3 100%);
   background-size: 200% 100%;
-  animation: shootmon-shimmer 1.2s ease-in-out infinite;
+  animation: shootmon-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

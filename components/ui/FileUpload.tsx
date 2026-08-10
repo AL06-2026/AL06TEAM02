@@ -77,7 +77,7 @@ export function FileUpload({
       <div
         onDragOver={(event) => event.preventDefault()}
         onDrop={onDrop}
-        className="rounded-md border border-dashed border-line bg-surface p-5 text-center transition hover:border-primary hover:bg-primary-soft/40"
+        className="rounded-md border-2 border-dashed border-line bg-surface p-6 text-center transition-[border-color,background-color] duration-200 ease-out hover:border-primary hover:bg-primary-soft/40"
       >
         <Upload aria-hidden className="mx-auto h-7 w-7 text-muted" />
         <p className="mt-2 text-sm font-semibold text-ink">드래그하거나 클릭해서 추가</p>
@@ -93,7 +93,7 @@ export function FileUpload({
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map((item, index) => (
               <div key={`${item.file.name}-${index}`} className="rounded-md border border-line bg-surface p-2">
-                <div className="relative aspect-video overflow-hidden rounded-sm bg-page">
+                <div className="relative aspect-video overflow-hidden rounded-[10px] bg-page">
                   {item.url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.url} alt={item.file.name} className="h-full w-full object-cover" />
@@ -104,7 +104,7 @@ export function FileUpload({
                     type="button"
                     aria-label={`${item.file.name} 삭제`}
                     onClick={() => remove(index)}
-                    className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-sm bg-white/90 text-muted hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-muted backdrop-blur transition-colors hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <X aria-hidden className="h-4 w-4" />
                   </button>
@@ -133,7 +133,7 @@ export function FileUpload({
                   type="button"
                   aria-label={`${item.file.name} 삭제`}
                   onClick={() => remove(index)}
-                  className="flex h-7 w-7 items-center justify-center rounded-sm text-muted hover:bg-page hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-page hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <X aria-hidden className="h-4 w-4" />
                 </button>

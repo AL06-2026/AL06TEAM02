@@ -34,11 +34,26 @@ const drawerMenu: DrawerMenuItem[] = [
     })),
   },
   {
+    label: "편집자 모집",
+    children: ["편집 분야별", "지역별", "역세권별", "상세검색"].map((label) => ({
+      label,
+      href: label === "상세검색" ? "/editor-jobs/search" : `/editor-jobs/categories/${label === "편집 분야별" ? "field" : label === "지역별" ? "region" : "subway"}`,
+    })),
+  },
+  {
     label: "촬영자 프로필",
     children: [
       { label: "직종별", href: "/profiles" },
       { label: "지역별", href: "/profiles" },
       { label: "상세검색", href: "/profiles/search" },
+    ],
+  },
+  {
+    label: "편집자 프로필",
+    children: [
+      { label: "전체 프로필", href: "/editor-profiles" },
+      { label: "편집 분야별", href: "/editor-profiles" },
+      { label: "상세검색", href: "/editor-profiles/search" },
     ],
   },
   {
@@ -111,7 +126,7 @@ export function Drawer({ open, onClose }: DrawerProps) {
         type="button"
         aria-label="메뉴 닫기"
         onClick={onClose}
-        className={cn("absolute inset-0 bg-black/50 transition", open ? "opacity-100" : "opacity-0")}
+        className={cn("absolute inset-0 bg-ink/40 backdrop-blur-[2px] transition-opacity duration-300", open ? "opacity-100" : "opacity-0")}
       />
       <aside
         ref={panelRef}
@@ -119,7 +134,7 @@ export function Drawer({ open, onClose }: DrawerProps) {
         aria-modal="true"
         aria-label="모바일 메뉴"
         className={cn(
-          "absolute left-0 top-0 h-full w-[280px] overflow-y-auto bg-surface shadow-modal transition-transform",
+          "absolute left-0 top-0 h-full w-[288px] overflow-y-auto bg-surface shadow-modal transition-transform duration-300 ease-out",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -138,7 +153,7 @@ export function Drawer({ open, onClose }: DrawerProps) {
             type="button"
             aria-label="닫기"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-sm text-muted hover:bg-page hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-page hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <X aria-hidden className="h-5 w-5" />
           </button>
@@ -169,7 +184,7 @@ export function Drawer({ open, onClose }: DrawerProps) {
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className="block rounded-md border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink hover:bg-page"
+                  className="block rounded-md border border-line bg-surface px-4 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-page"
                 >
                   {item.label}
                 </Link>

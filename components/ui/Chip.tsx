@@ -11,7 +11,8 @@ export function Chip({ label, onRemove, className, ...props }: ChipProps) {
   return (
     <span
       className={cn(
-        "inline-flex h-8 max-w-full items-center gap-1 rounded-sm bg-page px-3 text-sm font-medium text-ink",
+        "inline-flex h-8 max-w-full items-center gap-1 rounded-full bg-page px-3 text-sm font-medium text-ink",
+        "ring-1 ring-inset ring-line-strong/70",
         className,
       )}
       {...props}
@@ -22,7 +23,7 @@ export function Chip({ label, onRemove, className, ...props }: ChipProps) {
           type="button"
           aria-label={`${label} 제거`}
           onClick={onRemove}
-          className="-mr-1 flex h-6 w-6 items-center justify-center rounded-sm text-muted hover:bg-line hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="-mr-1 flex h-6 w-6 items-center justify-center rounded-full text-muted transition-colors hover:bg-line hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
         >
           <X aria-hidden className="h-3.5 w-3.5" />
         </button>

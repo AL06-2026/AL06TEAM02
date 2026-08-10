@@ -32,11 +32,14 @@ export function Tabs({ items, value, onChange, variant = "line", ariaLabel = "íƒ
       {items.map((item) => {
         const active = item.value === value;
         const commonClass = cn(
-          "relative flex h-11 shrink-0 items-center px-3 text-sm font-semibold transition",
+          "relative flex h-11 shrink-0 items-center px-3.5 text-sm font-semibold",
+          "transition-colors duration-200 ease-out",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
           active ? "text-primary" : "text-muted hover:text-ink",
         );
-        const indicator = active ? <span className="absolute inset-x-3 bottom-0 h-0.5 bg-primary" /> : null;
+        const indicator = active ? (
+          <span className="absolute inset-x-2 bottom-0 h-[2.5px] rounded-full bg-primary" />
+        ) : null;
 
         if (item.href) {
           return (

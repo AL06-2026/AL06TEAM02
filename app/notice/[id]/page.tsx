@@ -33,7 +33,7 @@ export function generateMetadata({ params }: NoticeDetailPageProps): Metadata {
     title: `${notice.title} | 공지사항`,
     description: `${notice.createdAt} 공지사항`,
     openGraph: {
-      title: `${notice.title} | 촬영몬 공지사항`,
+      title: `${notice.title} | CLIPBee 공지사항`,
       description: `${notice.createdAt} 공지사항`,
       images: [PLACEHOLDER_IMAGES.default],
     },
@@ -53,7 +53,7 @@ export default function NoticeDetailPage({ params }: NoticeDetailPageProps) {
     <article className="mx-auto max-w-[860px] space-y-6">
       <div className="space-y-3">
         {notice.isPinned ? <Badge label="고정" tone="warning" /> : null}
-        <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{notice.title}</h1>
+        <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{notice.title}</h1>
         <p className="text-sm text-muted">
           {notice.createdAt} · 조회 {notice.views.toLocaleString("ko-KR")}
         </p>

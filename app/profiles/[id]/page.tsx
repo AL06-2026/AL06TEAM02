@@ -24,7 +24,7 @@ function contactItems(profile: NonNullable<ReturnType<typeof findProfile>>) {
   return [
     { label: "전화번호", masked: "02-****-****", value: `02-6200-10${suffix}` },
     { label: "휴대폰", masked: "010-****-****", value: `010-45${suffix}-78${suffix}` },
-    { label: "이메일", masked: "****@***", value: `profile${suffix}@shootmon.example.kr` },
+    { label: "이메일", masked: "****@***", value: `profile${suffix}@clipbee.example.kr` },
     { label: "홈페이지", masked: "https://***", value: `https://portfolio.example.kr/shooter-${suffix}` },
     { label: "주소", masked: "상세 주소 비공개", value: `${profile.region} 활동 거점` },
   ];
@@ -37,7 +37,7 @@ export function generateMetadata({ params }: ProfileDetailProps): Metadata {
     title: profile.title,
     description: `${profile.maskedName} · ${profile.region} · ${profile.desiredPay}`,
     openGraph: {
-      title: `${profile.title} | 촬영몬`,
+      title: `${profile.title} | CLIPBee`,
       description: profile.intro,
       images: [resolveImagePath(profile.cover, "profile")],
     },
@@ -74,12 +74,12 @@ export default function ProfileDetailPage({ params }: ProfileDetailProps) {
                   <Badge label={profile.status} />
                   {profile.isRecommended ? <Badge label="추천" /> : null}
                 </div>
-                <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{profile.title}</h1>
+                <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{profile.title}</h1>
                 <p className="mt-2 text-sm text-muted">
                   {profile.maskedName} · {profile.gender ? `${profile.gender} · ` : ""}
                   {age} · {profile.region}
                 </p>
-                <p className="mt-2 text-lg font-black text-ink">희망 단가: {profile.desiredPay}</p>
+                <p className="mt-2 text-lg font-bold text-ink">희망 단가: {profile.desiredPay}</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -99,6 +99,12 @@ export default function ProfileDetailPage({ params }: ProfileDetailProps) {
               <h2 className="mb-2 text-lg font-bold text-ink">보유 장비</h2>
               <BadgeList labels={profile.equipment} max={8} />
             </div>
+            {profile.editingTools?.length ? (
+              <div>
+                <h2 className="mb-2 text-lg font-bold text-ink">편집 가능 툴</h2>
+                <BadgeList labels={profile.editingTools} max={8} />
+              </div>
+            ) : null}
             <p className="text-sm text-muted">
               활동 지역 {profile.region} · 출장 가능 {profile.travelAvailable ? "O" : "X"} · 스튜디오 보유 {profile.hasStudio ? "O" : "X"}
             </p>
@@ -145,7 +151,7 @@ export default function ProfileDetailPage({ params }: ProfileDetailProps) {
                       allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                     />
-                    <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/60 p-2 text-white">
+                    <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/60 backdrop-blur-sm p-2 text-white">
                       <Play aria-hidden className="h-4 w-4" />
                     </div>
                   </div>

@@ -28,7 +28,7 @@ export function generateMetadata({ params }: JobDetailProps): Metadata {
     title: job.title,
     description: `${job.companyName} · ${job.region} · ${job.payAmount}`,
     openGraph: {
-      title: `${job.title} | 촬영몬`,
+      title: `${job.title} | CLIPBee`,
       description: job.description,
       images: [resolveImagePath(job.image)],
     },
@@ -66,7 +66,7 @@ export default function JobDetailPage({ params }: JobDetailProps) {
                 기업 정보보기
               </Link>
             </div>
-            <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{job.title}</h1>
+            <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{job.title}</h1>
             <div className="flex flex-wrap items-center gap-2">
               {job.isPremium ? <Badge label="프리미엄" /> : null}
               {closed ? <Badge label="마감" /> : <Badge label={formatJobDeadline(job)} />}
@@ -104,6 +104,7 @@ export default function JobDetailPage({ params }: JobDetailProps) {
                 ["촬영형태", job.employmentType],
                 ["담당업무", job.category],
                 ["필요 장비", job.equipment.join(", ")],
+                ["편집 가능 툴", job.editingTools.length > 0 ? job.editingTools.join(", ") : "선택 없음"],
                 ["촬영조건", `${job.region} · ${job.address}`],
               ]}
             />
@@ -132,7 +133,7 @@ export default function JobDetailPage({ params }: JobDetailProps) {
           </section>
 
           <div className="rounded-md border border-warning bg-warning-soft p-4 text-sm text-warning">
-            촬영몬은 공고 정보의 사실 여부와 계약 조건을 보증하지 않습니다. 계약 전 조건과 안전을 직접 확인하세요.
+            CLIPBee는 공고 정보의 사실 여부와 계약 조건을 보증하지 않습니다. 계약 전 조건과 안전을 직접 확인하세요.
           </div>
 
           <Link href="/jobs" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-primary">
@@ -161,7 +162,7 @@ export default function JobDetailPage({ params }: JobDetailProps) {
                 <span className="text-muted">마감</span>
                 <strong className="text-ink">{closed ? "마감" : formatJobDeadline(job)}</strong>
               </div>
-              <BadgeList labels={[job.category, ...job.equipment]} max={4} />
+              <BadgeList labels={[job.category, ...job.equipment, ...job.editingTools]} max={4} />
               <JobApplyButton jobId={job.id} />
               <a
                 href={`mailto:${job.managerEmail}`}

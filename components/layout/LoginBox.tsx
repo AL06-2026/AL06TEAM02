@@ -10,6 +10,7 @@ import { type UserRole, useAuth } from "@/lib/auth-context";
 interface LoginBoxProps {
   companyRole?: Extract<UserRole, "company-unverified" | "company-verified">;
   redirectTo?: string;
+  defaultMemberType?: "personal" | "company";
 }
 
 function safeRedirect(value?: string) {
@@ -17,11 +18,11 @@ function safeRedirect(value?: string) {
   return value;
 }
 
-export function LoginBox({ companyRole = "company-unverified", redirectTo }: LoginBoxProps = {}) {
+export function LoginBox({ companyRole = "company-unverified", redirectTo, defaultMemberType = "personal" }: LoginBoxProps = {}) {
   const router = useRouter();
   const { setRole } = useAuth();
   const { showToast } = useToast();
-  const [memberType, setMemberType] = useState<"personal" | "company">("personal");
+  const [memberType, setMemberType] = useState<"personal" | "company">(defaultMemberType);
 
   function completeLogin(message: string) {
     setRole(memberType === "personal" ? "personal" : companyRole);
@@ -40,7 +41,7 @@ export function LoginBox({ companyRole = "company-unverified", redirectTo }: Log
   }
 
   return (
-    <form onSubmit={submit} className="rounded-md border border-line bg-surface p-4 shadow-card">
+    <form onSubmit={submit} className="rounded-md border border-line bg-surface p-5 shadow-card">
       <div className="grid grid-cols-2 gap-2">
         <Radio
           card
@@ -69,12 +70,12 @@ export function LoginBox({ companyRole = "company-unverified", redirectTo }: Log
           카카오로 시작하기
         </Button>
       </div>
-      <div className="mt-3 flex justify-center gap-2 text-xs text-muted">
-        <Link href="/account/find" className="hover:text-primary">
+      <div className="mt-4 flex justify-center gap-2 text-xs text-muted">
+        <Link href="/account/find" className="transition-colors hover:text-primary">
           아이디/비번찾기
         </Link>
         <span>·</span>
-        <Link href="/signup" className="hover:text-primary">
+        <Link href="/signup" className="transition-colors hover:text-primary">
           회원가입
         </Link>
       </div>

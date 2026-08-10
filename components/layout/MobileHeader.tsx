@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { Menu, Search, User } from "lucide-react";
-import { Button, Input, Tabs } from "@/components/ui";
+import { Button, Input, SmartImage, Tabs } from "@/components/ui";
 import { isActivePath, mobileTabItems } from "./navigation";
 import { Drawer } from "./Drawer";
 
@@ -25,23 +25,23 @@ export function MobileHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-sticky border-b border-line bg-surface">
+      <header className="sticky top-0 z-sticky border-b border-line bg-surface/90 backdrop-blur-md supports-[backdrop-filter]:bg-surface/80">
         <div className="grid h-14 grid-cols-[44px_1fr_44px] items-center px-3">
           <button
             type="button"
             aria-label="메뉴 열기"
             onClick={() => setDrawerOpen(true)}
-            className="flex h-11 w-11 items-center justify-center rounded-sm text-ink hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <Menu aria-hidden className="h-6 w-6" />
           </button>
-          <Link href="/" className="text-center text-xl font-black text-ink">
-            촬영몬
+          <Link href="/" aria-label="CLIPBee 홈" className="inline-flex min-w-0 items-center justify-center">
+            <SmartImage src="/images/brand/clipbee-logo.png" alt="CLIPBee" width={231} height={53} priority className="h-7 w-auto object-contain" />
           </Link>
           <Link
             href="/mypage"
             aria-label="마이페이지"
-            className="flex h-11 w-11 items-center justify-center rounded-sm text-ink hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <User aria-hidden className="h-5 w-5" />
           </Link>
@@ -54,14 +54,16 @@ export function MobileHeader() {
             onChange={(event) => setQuery(event.target.value)}
             onClear={() => setQuery("")}
             placeholder="검색"
+            className="!rounded-full bg-page"
           />
-          <Button aria-label="검색" className="h-11 w-11 px-0" leftIcon={<Search aria-hidden className="h-4 w-4" />}>
-            <span className="sr-only">검색</span>
+          <Button aria-label="검색" size="lg" iconOnly className="!rounded-full">
+            <Search aria-hidden className="h-4 w-4" />
           </Button>
         </form>
         <Tabs
           ariaLabel="모바일 주 메뉴"
           variant="scroll"
+          className="px-4"
           value={currentTab}
           items={mobileTabItems.map((item) => ({ label: item.label, value: item.href, href: item.href }))}
         />

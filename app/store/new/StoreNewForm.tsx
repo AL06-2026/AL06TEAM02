@@ -111,7 +111,7 @@ export function StoreNewForm() {
     return (
       <div className="mx-auto max-w-[640px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
         <CheckCircle2 aria-hidden className="mx-auto h-12 w-12 text-success" />
-        <h1 className="mt-4 text-2xl font-black text-ink">상품 등록 요청이 접수되었습니다</h1>
+        <h1 className="mt-4 text-2xl font-bold text-ink">상품 등록 요청이 접수되었습니다</h1>
         <p className="mt-2 text-sm text-muted">검수 후 공개됩니다. 마이페이지 내 상품에서 상태를 확인하세요.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/mypage/products" className={linkPrimaryClass}>
@@ -128,7 +128,7 @@ export function StoreNewForm() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-[820px] space-y-5">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">스토어 상품 등록</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">스토어 상품 등록</h1>
         <p className="mt-2 text-sm text-muted">판매자는 {sellerName}으로 저장되며 검수 후 공개됩니다.</p>
       </div>
 
@@ -168,7 +168,7 @@ function GuardCard({ title, description, href, action }: { title: string; descri
   return (
     <div className="mx-auto max-w-[520px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
       <AlertTriangle aria-hidden className="mx-auto h-10 w-10 text-warning" />
-      <h1 className="mt-4 text-2xl font-black text-ink">{title}</h1>
+      <h1 className="mt-4 text-2xl font-bold text-ink">{title}</h1>
       <p className="mt-2 text-sm text-muted">{description}</p>
       <Link href={href} className={cn(linkPrimaryClass, "mt-6")}>
         {action}

@@ -45,7 +45,7 @@ export function ReportModal({ open, onClose }: ReportModalProps) {
       status: "접수",
       targetType: inferTargetType(),
       targetUrl: typeof window === "undefined" ? "/" : window.location.pathname,
-      targetTitle: typeof document === "undefined" ? "신고 대상" : document.title.replace(" | 촬영몬", "") || "신고 대상",
+      targetTitle: typeof document === "undefined" ? "신고 대상" : document.title.replace(" | CLIPBee", "") || "신고 대상",
       reason,
       detail: detail.trim(),
       reporter: reporterName(role),
@@ -98,7 +98,7 @@ export function ReportModal({ open, onClose }: ReportModalProps) {
 function inferTargetType(): ReportTargetType {
   if (typeof window === "undefined") return "게시글";
   const pathname = window.location.pathname;
-  if (pathname.startsWith("/jobs")) return "공고";
+  if (pathname.startsWith("/jobs") || pathname.startsWith("/editor-jobs")) return "공고";
   if (pathname.startsWith("/profiles")) return "프로필";
   if (pathname.startsWith("/store")) return "상품";
   if (pathname.startsWith("/community")) return "게시글";
@@ -107,7 +107,7 @@ function inferTargetType(): ReportTargetType {
 
 function reporterName(role: string) {
   if (role === "personal") return "홍O민";
-  if (role.startsWith("company")) return "촬영몬스튜디오";
+  if (role.startsWith("company")) return "CLIPBee 스튜디오";
   if (role === "admin") return "관리자";
   return "비회원";
 }
