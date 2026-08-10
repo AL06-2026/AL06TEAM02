@@ -181,7 +181,7 @@ export function ProfileNewForm({ kind = "shooting" }: { kind?: "shooting" | "edi
     return (
       <div className="mx-auto max-w-[640px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
         <CheckCircle2 aria-hidden className="mx-auto h-12 w-12 text-success" />
-        <h1 className="mt-4 text-2xl font-black text-ink">프로필 검수 요청이 접수되었습니다</h1>
+        <h1 className="mt-4 text-2xl font-bold text-ink">프로필 검수 요청이 접수되었습니다</h1>
         <p className="mt-2 text-sm text-muted">마이페이지에서 검수중 상태로 확인할 수 있습니다.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href={isEditing ? "/editor-profiles" : "/mypage/profile"} className={linkPrimaryClass}>
@@ -202,7 +202,7 @@ export function ProfileNewForm({ kind = "shooting" }: { kind?: "shooting" | "edi
     <>
       <form onSubmit={submit} className="mx-auto max-w-[920px] space-y-5">
         <div>
-          <h1 className="text-3xl font-black text-ink max-md:text-2xl">{isEditing ? "편집자 프로필 등록" : "촬영자 프로필 등록"}</h1>
+          <h1 className="text-3xl font-bold text-ink max-md:text-2xl">{isEditing ? "편집자 프로필 등록" : "촬영자 프로필 등록"}</h1>
           <p className="mt-2 text-sm text-muted">등록 후 검수중 상태로 저장됩니다.</p>
         </div>
 
@@ -313,7 +313,7 @@ export function ProfileNewForm({ kind = "shooting" }: { kind?: "shooting" | "edi
       <Modal open={previewOpen} title="프로필 미리보기" onClose={() => setPreviewOpen(false)} size="form">
         <div className="space-y-4 text-sm">
           <div>
-            <h2 className="text-xl font-black text-ink">{draft.title || "프로필 제목"}</h2>
+            <h2 className="text-xl font-bold text-ink">{draft.title || "프로필 제목"}</h2>
             <p className="mt-1 text-muted">
               {draft.region || "지역 미입력"} · {draft.desiredPay || "단가 미입력"}
             </p>
@@ -331,7 +331,7 @@ export function ProfileNewForm({ kind = "shooting" }: { kind?: "shooting" | "edi
 function FormSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-md border border-line bg-surface p-5 shadow-card">
-      <h2 className="text-lg font-black text-ink">{title}</h2>
+      <h2 className="text-lg font-bold text-ink">{title}</h2>
       <div className="mt-5">{children}</div>
     </section>
   );

@@ -41,7 +41,7 @@ export function LoginBox({ companyRole = "company-unverified", redirectTo, defau
   }
 
   return (
-    <form onSubmit={submit} className="rounded-md border border-line bg-surface p-4 shadow-card">
+    <form onSubmit={submit} className="rounded-md border border-line bg-surface p-5 shadow-card">
       <div className="grid grid-cols-2 gap-2">
         <Radio
           card
@@ -70,12 +70,12 @@ export function LoginBox({ companyRole = "company-unverified", redirectTo, defau
           카카오로 시작하기
         </Button>
       </div>
-      <div className="mt-3 flex justify-center gap-2 text-xs text-muted">
-        <Link href="/account/find" className="hover:text-primary">
+      <div className="mt-4 flex justify-center gap-2 text-xs text-muted">
+        <Link href="/account/find" className="transition-colors hover:text-primary">
           아이디/비번찾기
         </Link>
         <span>·</span>
-        <Link href="/signup" className="hover:text-primary">
+        <Link href="/signup" className="transition-colors hover:text-primary">
           회원가입
         </Link>
       </div>

@@ -53,7 +53,7 @@ export default function JobCategoryPage({ params }: CategoryPageProps) {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <div>
-        <h1 className="text-2xl font-black text-ink">{config.title}</h1>
+        <h1 className="text-2xl font-bold text-ink">{config.title}</h1>
         <p className="mt-1 text-sm text-muted">항목을 선택하면 모집 목록에 필터가 적용됩니다.</p>
       </div>
       <Tabs value={params.type} items={tabs} variant="scroll" />

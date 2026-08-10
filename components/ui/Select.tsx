@@ -43,11 +43,12 @@ export function Select({
         aria-invalid={Boolean(error)}
         aria-describedby={error || helperText ? helpId : undefined}
         className={cn(
-          "h-10 w-full rounded-sm border border-line bg-surface px-3 text-sm text-ink transition",
-          "focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20",
+          "h-10 w-full rounded-[10px] border border-line bg-surface px-3 text-sm text-ink",
+          "transition-[border-color,box-shadow] duration-200 ease-out hover:border-line-strong",
+          "focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/[.12]",
           "disabled:cursor-not-allowed disabled:bg-page disabled:text-muted",
           "md:h-10 max-md:h-11",
-          error && "border-danger focus:border-danger focus:ring-danger/20",
+          error && "border-danger focus:border-danger focus:ring-danger/[.12]",
           className,
         )}
         {...props}

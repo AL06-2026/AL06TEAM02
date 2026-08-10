@@ -84,7 +84,7 @@ export function Modal({
       <button
         type="button"
         aria-label="모달 닫기"
-        className="absolute inset-0 bg-black/50"
+        className="absolute inset-0 animate-fade-in bg-ink/40 backdrop-blur-[2px]"
         onClick={() => {
           if (closeOnOverlay) onClose();
         }}
@@ -96,12 +96,12 @@ export function Modal({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         className={cn(
-          "relative max-h-[90svh] w-full overflow-y-auto rounded-t-md bg-surface p-5 shadow-modal outline-none",
-          "lg:rounded-md lg:p-6",
+          "relative max-h-[90svh] w-full animate-fade-up overflow-y-auto rounded-t-lg bg-surface p-5 shadow-modal outline-none",
+          "lg:rounded-lg lg:p-6",
           size === "form" ? "lg:max-w-[560px]" : "lg:max-w-[480px]",
         )}
       >
-        <div aria-hidden className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-line lg:hidden" />
+        <div aria-hidden className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-line-strong lg:hidden" />
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id={titleId} className="text-lg font-bold text-ink">
@@ -117,7 +117,7 @@ export function Modal({
             type="button"
             aria-label="닫기"
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-sm text-muted hover:bg-page hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-page hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <X aria-hidden className="h-5 w-5" />
           </button>

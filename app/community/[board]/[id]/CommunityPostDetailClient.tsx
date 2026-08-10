@@ -134,7 +134,7 @@ export function CommunityPostDetailClient({ board, id }: { board: BoardKey; id: 
             <Badge label={boardLabels[board]} tone="primary" />
             {post.isNotice ? <Badge label="공지" /> : null}
           </div>
-          <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{post.title}</h1>
+          <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{post.title}</h1>
           <p className="text-sm text-muted">
             {post.author} · {post.createdAt.slice(0, 10)} · 조회 {post.views.toLocaleString("ko-KR")}
           </p>
@@ -163,7 +163,7 @@ export function CommunityPostDetailClient({ board, id }: { board: BoardKey; id: 
         </div>
 
         <section className="rounded-md border border-line bg-surface p-5 shadow-card">
-          <h2 className="text-lg font-black text-ink">댓글 {comments.length}개</h2>
+          <h2 className="text-lg font-bold text-ink">댓글 {comments.length}개</h2>
           <div className="mt-4 divide-y divide-line">
             {rootComments.length > 0 ? (
               rootComments.map((item) => (

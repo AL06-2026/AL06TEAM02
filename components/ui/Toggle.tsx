@@ -28,13 +28,13 @@ export function Toggle({ checked, onChange, label, className, disabled, ...props
       <span
         aria-hidden
         className={cn(
-          "relative h-6 w-11 rounded-full border transition",
-          checked ? "border-primary bg-primary" : "border-line bg-line",
+          "relative h-6 w-11 rounded-full border transition-colors duration-200 ease-out",
+          checked ? "border-primary bg-primary" : "border-line-strong bg-line",
         )}
       >
         <span
           className={cn(
-            "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-card transition",
+            "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-[0_1px_3px_rgba(16,24,40,.15)] transition-[left] duration-200 ease-out",
             checked ? "left-5" : "left-0.5",
           )}
         />

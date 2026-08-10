@@ -10,7 +10,7 @@ export default function ProfilesSearchPage() {
     <form action="/profiles" className="mx-auto max-w-2xl pb-20">
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-black text-ink">프로필 상세검색</h1>
+          <h1 className="text-2xl font-bold text-ink">프로필 상세검색</h1>
           <p className="mt-1 text-sm text-muted">촬영자 조건을 세밀하게 선택하세요.</p>
         </div>
 

@@ -27,7 +27,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="mobile-layout-shell">
         <MobileHeader />
       </div>
-      <main className="mx-auto min-h-[calc(100svh-220px)] w-full max-w-[1180px] px-4 py-8 md:px-6 lg:py-10">
+      <main
+        key={pathname}
+        className="mx-auto min-h-[calc(100svh-320px)] w-full max-w-[1180px] animate-fade-in px-4 py-8 md:px-6 lg:py-12"
+      >
         {children}
       </main>
       <Footer />

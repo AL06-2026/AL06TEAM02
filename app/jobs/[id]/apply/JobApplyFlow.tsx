@@ -86,7 +86,7 @@ export function JobApplyFlow({ job }: JobApplyFlowProps) {
     return (
       <div className="mx-auto max-w-[620px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
         <CheckCircle2 aria-hidden className="mx-auto h-12 w-12 text-success" />
-        <h1 className="mt-4 text-2xl font-black text-ink">지원이 접수되었습니다</h1>
+        <h1 className="mt-4 text-2xl font-bold text-ink">지원이 접수되었습니다</h1>
         <p className="mt-2 text-sm text-muted">{job.companyName} 담당자에게 지원 내용이 전달된 데모 상태입니다.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/mypage/applications" className={linkPrimaryClass}>
@@ -103,7 +103,7 @@ export function JobApplyFlow({ job }: JobApplyFlowProps) {
   return (
     <form onSubmit={submit} className="mx-auto max-w-[760px] space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">온라인 지원</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">온라인 지원</h1>
         <p className="mt-2 text-sm text-muted">등록된 촬영자 프로필로 공고에 지원합니다.</p>
       </div>
 
@@ -187,7 +187,7 @@ function GuardCard({ title, description, href, action }: { title: string; descri
   return (
     <div className="mx-auto max-w-[520px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
       <AlertTriangle aria-hidden className="mx-auto h-10 w-10 text-warning" />
-      <h1 className="mt-4 text-2xl font-black text-ink">{title}</h1>
+      <h1 className="mt-4 text-2xl font-bold text-ink">{title}</h1>
       <p className="mt-2 text-sm text-muted">{description}</p>
       <Link href={href} className="mt-6 inline-flex h-10 items-center justify-center rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-dark">
         {action}

@@ -25,7 +25,7 @@ export function NoticePageClient() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-black text-ink">공지사항</h1>
+        <h1 className="text-2xl font-bold text-ink">공지사항</h1>
         <p className="mt-1 text-sm text-muted">CLIPBee 운영 공지와 서비스 변경 사항입니다.</p>
       </div>
 

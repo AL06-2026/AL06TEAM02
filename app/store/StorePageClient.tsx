@@ -80,7 +80,7 @@ export function StorePageClient() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-ink">스토어</h1>
+          <h1 className="text-2xl font-bold text-ink">스토어</h1>
           <p className="mt-1 text-sm text-muted">총 {visibleProducts.length}개 상품</p>
         </div>
         <Link href="/store/new" className="inline-flex h-10 items-center gap-2 rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-dark">

@@ -233,7 +233,7 @@ export default function AlertsPage() {
     <div className="mx-auto max-w-[920px] space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-ink">알림함</h1>
+          <h1 className="text-2xl font-bold text-ink">알림함</h1>
           <p className="mt-1 text-sm text-muted">지원, 제안, 결제, 심사 결과와 공지를 확인합니다.</p>
         </div>
         <Button variant="secondary" onClick={markAllRead} leftIcon={<CheckCircle2 aria-hidden className="h-4 w-4" />}>

@@ -15,8 +15,8 @@ export function SideBar() {
     <aside className="w-[220px] shrink-0 space-y-4">
       {loggedIn ? (
         <div className="rounded-md border border-line bg-surface p-4 shadow-card">
-          <p className="text-sm font-bold text-ink">{role === "personal" ? "내 활동 요약" : "기업 활동 요약"}</p>
-          <div className="mt-3 grid gap-2 text-sm text-muted">
+          <p className="text-[15px] font-bold text-ink">{role === "personal" ? "내 활동 요약" : "기업 활동 요약"}</p>
+          <div className="mt-3 grid gap-2 text-sm text-ink-soft">
             <span>지원/제안 3건</span>
             <span>스크랩 8건</span>
             {role.includes("company") || role === "admin" ? <span>점프 크레딧 {mockState.jumpCredits}건</span> : null}

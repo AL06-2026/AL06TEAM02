@@ -35,10 +35,10 @@ export function Pagination({ totalPages, currentPage, queryKey = "page", classNa
       aria-current={pageNumber === page ? "page" : undefined}
       onClick={() => go(pageNumber)}
       className={cn(
-        "flex items-center justify-center rounded-sm border border-line text-sm font-semibold transition",
+        "flex items-center justify-center rounded-[10px] border border-line text-sm font-semibold transition-colors duration-150",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         size === "pc" ? "h-9 w-9" : "h-11 min-w-11 px-3",
-        pageNumber === page ? "border-ink bg-ink text-white" : "bg-surface text-ink hover:bg-page",
+        pageNumber === page ? "border-ink bg-ink text-white shadow-[0_1px_2px_rgba(16,24,40,.08)]" : "bg-surface text-ink hover:border-line-strong hover:bg-page",
       )}
     >
       {pageNumber}
@@ -53,7 +53,7 @@ export function Pagination({ totalPages, currentPage, queryKey = "page", classNa
           aria-label="이전 페이지"
           disabled={page <= 1}
           onClick={() => go(page - 1)}
-          className="flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-surface text-muted hover:bg-page disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:bg-page disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           <ChevronLeft aria-hidden className="h-4 w-4" />
         </button>
@@ -63,7 +63,7 @@ export function Pagination({ totalPages, currentPage, queryKey = "page", classNa
           aria-label="다음 페이지"
           disabled={page >= totalPages}
           onClick={() => go(page + 1)}
-          className="flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-surface text-muted hover:bg-page disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:bg-page disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           <ChevronRight aria-hidden className="h-4 w-4" />
         </button>
@@ -75,7 +75,7 @@ export function Pagination({ totalPages, currentPage, queryKey = "page", classNa
           type="button"
           disabled={page >= totalPages}
           onClick={() => go(page + 1)}
-          className="flex h-11 items-center gap-1 rounded-sm border border-line bg-surface px-3 text-sm font-semibold text-ink hover:bg-page disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          className="flex h-11 items-center gap-1 rounded-[10px] border border-line bg-surface px-3 text-sm font-semibold text-ink transition-colors hover:border-line-strong hover:bg-page disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
           다음
           <ChevronRight aria-hidden className="h-4 w-4" />

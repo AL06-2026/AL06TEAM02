@@ -18,7 +18,7 @@ export function Avatar({ src, alt, size = "md", className }: AvatarProps) {
   return (
     <span
       className={cn(
-        "inline-flex overflow-hidden rounded-full border border-line bg-page text-muted",
+        "inline-flex overflow-hidden rounded-full bg-page text-muted ring-1 ring-inset ring-line-strong/60",
         "items-center justify-center",
         sizeClass[size],
         className,

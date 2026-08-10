@@ -72,11 +72,11 @@ export function StoreDetailClient({ id }: { id: string }) {
               <Badge label={product.commercialUse ? "상업적 이용 가능" : "상업적 이용 불가"} tone={product.commercialUse ? "success" : "muted"} />
               {product.status ? <Badge label={product.status} /> : null}
             </div>
-            <h1 className="mt-4 text-2xl font-black leading-tight text-ink">{product.name}</h1>
+            <h1 className="mt-4 text-2xl font-bold leading-tight text-ink">{product.name}</h1>
             <Link href={`/profiles?q=${encodeURIComponent(product.sellerName)}`} className="mt-2 inline-flex text-sm font-semibold text-primary">
               판매자 {product.sellerName}
             </Link>
-            <p className="mt-5 text-3xl font-black text-ink">{formatKrw(product.price)}</p>
+            <p className="mt-5 text-3xl font-bold text-ink">{formatKrw(product.price)}</p>
             <dl className="mt-5 grid gap-3 text-sm">
               <InfoRow label="납기" value={product.delivery} />
               <InfoRow label="수정" value={product.revisions} />
@@ -104,7 +104,7 @@ export function StoreDetailClient({ id }: { id: string }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-md border border-line bg-surface p-5 text-sm leading-7 text-ink shadow-card">
-      <h2 className="mb-3 text-lg font-black text-ink">{title}</h2>
+      <h2 className="mb-3 text-lg font-bold text-ink">{title}</h2>
       {children}
     </section>
   );

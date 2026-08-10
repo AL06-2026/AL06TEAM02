@@ -72,7 +72,7 @@ export function CommunityWriteClient() {
   return (
     <form onSubmit={submit} className="mx-auto max-w-[820px] space-y-5">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">커뮤니티 글쓰기</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">커뮤니티 글쓰기</h1>
         <p className="mt-2 text-sm text-muted">공지 게시판은 운영자 전용이므로 선택할 수 없습니다.</p>
       </div>
 
@@ -99,7 +99,7 @@ function GuardCard({ title, description, href, action }: { title: string; descri
   return (
     <div className="mx-auto max-w-[520px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
       <AlertTriangle aria-hidden className="mx-auto h-10 w-10 text-warning" />
-      <h1 className="mt-4 text-2xl font-black text-ink">{title}</h1>
+      <h1 className="mt-4 text-2xl font-bold text-ink">{title}</h1>
       <p className="mt-2 text-sm text-muted">{description}</p>
       <Link href={href} className={cn(linkPrimaryClass, "mt-6")}>
         {action}

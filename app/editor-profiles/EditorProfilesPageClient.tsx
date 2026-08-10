@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Filter } from "lucide-react";
 import { ProfileCard, ProfileFilterBox } from "@/components/profiles";
-import { SideBar } from "@/components/layout";
 import { AppliedFilterChips, type AppliedFilterChip } from "@/components/shared/AppliedFilterChips";
 import { SortSelect } from "@/components/shared/SortSelect";
 import { EmptyState, Pagination } from "@/components/ui";
@@ -62,14 +61,10 @@ export function EditorProfilesPageClient() {
   const chips = appliedChips(currentSearchParams);
 
   return (
-    <div className="lg:flex lg:gap-6">
-      <div className="hidden lg:block">
-        <SideBar />
-      </div>
-      <div className="min-w-0 flex-1 space-y-5">
+    <div className="space-y-6">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-black text-ink">편집자 프로필</h1>
+            <h1 className="text-[28px] font-bold tracking-[-0.03em] text-ink">편집자 프로필</h1>
             <p className="mt-1 text-sm text-muted">검증된 편집 분야와 편집 가능 툴을 확인하세요 · 총 {desktopPage.totalItems}건</p>
           </div>
           <div className="flex flex-wrap justify-end gap-2">
@@ -80,8 +75,12 @@ export function EditorProfilesPageClient() {
           </div>
         </div>
 
-        <div className="hidden lg:block">
-          <ProfileFilterBox
+        <details className="group hidden lg:block">
+          <summary className="inline-flex h-10 w-auto cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold text-ink shadow-[0_1px_2px_rgba(16,24,40,.04)] transition-colors hover:bg-page">
+            상세 필터
+          </summary>
+          <div className="mt-3 animate-fade-up">
+            <ProfileFilterBox
             searchParams={currentSearchParams}
             regions={regionOptions(items)}
             action="/editor-profiles"
@@ -92,18 +91,19 @@ export function EditorProfilesPageClient() {
             equipmentLabel="편집 가능 툴"
             keywordPlaceholder="유튜브채널, 애니.모션, 프리미어프로"
           />
-        </div>
+          </div>
+        </details>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <AppliedFilterChips items={chips} className="flex min-w-0 flex-1 flex-wrap gap-2" />
           <SortSelect options={PROFILE_SORT_OPTIONS} defaultValue="recent" />
         </div>
 
-        <div className="hidden lg:grid lg:grid-cols-3 lg:gap-4">
+        <div className="hidden lg:grid lg:grid-cols-4 lg:items-stretch lg:gap-4">
           {desktopPage.items.map((profile) => <ProfileCard key={profile.id} profile={profile} hrefBase="/editor-profiles" />)}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:hidden">
+        <div className="grid grid-cols-2 items-stretch gap-3 lg:hidden">
           {mobilePage.items.map((profile) => <ProfileCard key={profile.id} profile={profile} compact hrefBase="/editor-profiles" />)}
         </div>
 
@@ -116,7 +116,6 @@ export function EditorProfilesPageClient() {
           <div className="lg:hidden">
             <Pagination totalPages={mobilePage.totalPages} currentPage={mobilePage.page} />
           </div>
-        </div>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ export default function JobsSearchPage() {
     <form action="/jobs" className="mx-auto max-w-2xl pb-20">
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-black text-ink">모집 상세검색</h1>
+          <h1 className="text-2xl font-bold text-ink">모집 상세검색</h1>
           <p className="mt-1 text-sm text-muted">조건을 선택해 모집 공고를 좁혀보세요.</p>
         </div>
 

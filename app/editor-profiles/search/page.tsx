@@ -10,7 +10,7 @@ export default function EditorProfilesSearchPage() {
     <form action="/editor-profiles" className="mx-auto max-w-2xl pb-20">
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-black text-ink">편집자 프로필 상세검색</h1>
+          <h1 className="text-2xl font-bold text-ink">편집자 프로필 상세검색</h1>
           <p className="mt-1 text-sm text-muted">편집 분야, 편집 가능 툴, 경력과 희망 단가를 선택하세요.</p>
         </div>
 

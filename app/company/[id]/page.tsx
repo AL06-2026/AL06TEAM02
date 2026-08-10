@@ -50,7 +50,7 @@ export default function CompanyPage({ params }: CompanyPageProps) {
               <Building2 aria-hidden className="h-5 w-5 text-primary" />
               <Badge label="인증완료" tone="success" />
             </div>
-            <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{company.companyName}</h1>
+            <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{company.companyName}</h1>
             <p className="mt-2 text-sm text-muted">CLIPBee 기업 인증을 완료한 의뢰자입니다.</p>
           </div>
           <Link href="/jobs" className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-4 text-sm font-semibold text-ink hover:bg-page">
@@ -68,7 +68,7 @@ export default function CompanyPage({ params }: CompanyPageProps) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-xl font-black text-ink">진행중 공고</h2>
+          <h2 className="text-xl font-bold text-ink">진행중 공고</h2>
           <p className="mt-1 text-sm text-muted">현재 게시중인 촬영자 모집 공고입니다.</p>
         </div>
         {company.activeJobs.length > 0 ? (
@@ -92,7 +92,7 @@ function InfoItem({ icon, label, value }: { icon: ReactNode; label: string; valu
         {icon}
         {label}
       </dt>
-      <dd className="mt-2 text-sm font-black text-ink">{value}</dd>
+      <dd className="mt-2 text-sm font-bold text-ink">{value}</dd>
     </div>
   );
 }

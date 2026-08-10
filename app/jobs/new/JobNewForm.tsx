@@ -235,7 +235,7 @@ export function JobNewForm({ kind = "shooting" }: { kind?: "shooting" | "editing
     return (
       <div className="mx-auto max-w-[640px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
         <CheckCircle2 aria-hidden className="mx-auto h-12 w-12 text-success" />
-        <h1 className="mt-4 text-2xl font-black text-ink">공고 심사 요청이 접수되었습니다</h1>
+        <h1 className="mt-4 text-2xl font-bold text-ink">공고 심사 요청이 접수되었습니다</h1>
         <p className="mt-2 text-sm text-muted">마이페이지 공고 관리에서 심사중 상태로 확인할 수 있습니다.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link href="/mypage/jobs" className={linkPrimaryClass}>
@@ -266,7 +266,7 @@ export function JobNewForm({ kind = "shooting" }: { kind?: "shooting" | "editing
         <form onSubmit={submit} className="min-w-0 space-y-5">
           <div>
             <Badge label={role === "personal" ? "개인 데모 등록" : "기업 인증완료"} tone={role === "personal" ? undefined : "success"} />
-            <h1 className="mt-3 text-3xl font-black text-ink max-md:text-2xl">공고 등록</h1>
+            <h1 className="mt-3 text-3xl font-bold text-ink max-md:text-2xl">공고 등록</h1>
             <p className="mt-2 text-sm text-muted">제출 후 관리자 검수 전까지 심사중으로 표시됩니다.</p>
           </div>
 
@@ -411,7 +411,7 @@ export function JobNewForm({ kind = "shooting" }: { kind?: "shooting" | "editing
         <div className="space-y-4 text-sm">
           <div>
             <Badge label="심사중" />
-            <h2 className="mt-2 text-xl font-black text-ink">{draft.title || "공고 제목"}</h2>
+            <h2 className="mt-2 text-xl font-bold text-ink">{draft.title || "공고 제목"}</h2>
             <p className="mt-1 text-muted">
               {role === "personal" ? "개인 데모 회원" : currentCompany.companyName} · {draft.category || "분야 미선택"} · {draft.address}
             </p>
@@ -433,7 +433,7 @@ export function JobNewForm({ kind = "shooting" }: { kind?: "shooting" | "editing
 function FormSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 rounded-md border border-line bg-surface p-5 shadow-card">
-      <h2 className="text-lg font-black text-ink">{title}</h2>
+      <h2 className="text-lg font-bold text-ink">{title}</h2>
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -452,7 +452,7 @@ function GuardCard({ title, description, href, action }: { title: string; descri
   return (
     <div className="mx-auto max-w-[520px] rounded-md border border-line bg-surface p-6 text-center shadow-card">
       <AlertTriangle aria-hidden className="mx-auto h-10 w-10 text-warning" />
-      <h1 className="mt-4 text-2xl font-black text-ink">{title}</h1>
+      <h1 className="mt-4 text-2xl font-bold text-ink">{title}</h1>
       <p className="mt-2 text-sm text-muted">{description}</p>
       <Link href={href} className={cn(linkPrimaryClass, "mt-6")}>
         {action}

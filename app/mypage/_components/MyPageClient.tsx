@@ -349,7 +349,7 @@ function StatCard({ label, value, href, tone = "primary" }: { label: string; val
   return (
     <Link href={href} className="rounded-md border border-line bg-surface p-4 shadow-card transition hover:-translate-y-0.5 hover:shadow-hover">
       <p className="text-sm font-semibold text-muted">{label}</p>
-      <p className={cn("mt-3 inline-flex rounded-sm px-2 py-1 text-xl font-black", toneClass)}>{value}</p>
+      <p className={cn("mt-3 inline-flex rounded-sm px-2 py-1 text-xl font-bold", toneClass)}>{value}</p>
     </Link>
   );
 }
@@ -379,7 +379,7 @@ function ProductPurchaseCard({ title, description, href, action }: { title: stri
   return (
     <SectionCard className="text-center">
       <Package aria-hidden className="mx-auto h-10 w-10 text-primary" />
-      <h2 className="mt-4 text-xl font-black text-ink">{title}</h2>
+      <h2 className="mt-4 text-xl font-bold text-ink">{title}</h2>
       <p className="mx-auto mt-2 max-w-[520px] text-sm text-muted">{description}</p>
       <Link href={href} className={cn(linkPrimaryClass, "mt-5")}>
         {action}
@@ -482,7 +482,7 @@ export function MyPageClient({ page, searchJobId = null }: { page: MyPageKey; se
                 <Building2 aria-hidden className="m-4 h-8 w-8 text-muted" />
               )}
             </div>
-            <p className="mt-3 truncate text-sm font-black text-ink">{kind === "personal" ? currentPersonal.maskedName : maskName(companyState.companyName)}</p>
+            <p className="mt-3 truncate text-sm font-bold text-ink">{kind === "personal" ? currentPersonal.maskedName : maskName(companyState.companyName)}</p>
             <p className="mt-1 text-xs text-muted">{kind === "personal" ? "개인회원" : "기업회원"}</p>
             <Badge label={statusBadge} tone={kind === "company" ? verifyTone(mockState.verifyStatus) : undefined} className="mt-2" />
           </div>
@@ -517,11 +517,11 @@ export function MyPageClient({ page, searchJobId = null }: { page: MyPageKey; se
             <Button variant="ghost" size="sm" onClick={() => router.push("/mypage")} leftIcon={<ArrowLeft aria-hidden className="h-4 w-4" />}>
               뒤로
             </Button>
-            <h1 className="text-xl font-black text-ink">{title}</h1>
+            <h1 className="text-xl font-bold text-ink">{title}</h1>
           </div>
         ) : null}
         <div className="hidden lg:block">
-          <h1 className="mb-5 text-2xl font-black text-ink">{title}</h1>
+          <h1 className="mb-5 text-2xl font-bold text-ink">{title}</h1>
         </div>
         {kind === "company" && page !== "home" && mockState.verifyStatus !== "인증완료" ? (
           <div className="mb-5">
@@ -633,7 +633,7 @@ function PersonalDashboard({ profileState, personalStats, applications, payments
   return (
     <div className="space-y-5">
       <div className="lg:hidden">
-        <h1 className="text-2xl font-black text-ink">마이페이지</h1>
+        <h1 className="text-2xl font-bold text-ink">마이페이지</h1>
       </div>
       {profileState.hasProfile ? (
         <SectionCard>
@@ -643,7 +643,7 @@ function PersonalDashboard({ profileState, personalStats, applications, payments
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl font-black text-ink">{currentProfile.title}</h2>
+                <h2 className="text-xl font-bold text-ink">{currentProfile.title}</h2>
                 <Badge label={profileState.workStatus} />
                 {currentProfile.isRecommended ? <Badge label="추천" /> : null}
               </div>
@@ -677,7 +677,7 @@ function PersonalDashboard({ profileState, personalStats, applications, payments
       <SectionCard>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-black text-ink">모집 공고 등록</h2>
+            <h2 className="text-lg font-bold text-ink">모집 공고 등록</h2>
             <p className="mt-1 text-sm text-muted">개인 계정에서도 데모 등록 화면을 확인할 수 있습니다.</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -698,7 +698,7 @@ function CompanyDashboard({ companyState, companyStats }: { companyState: Compan
   return (
     <div className="space-y-5">
       <div className="lg:hidden">
-        <h1 className="text-2xl font-black text-ink">마이페이지</h1>
+        <h1 className="text-2xl font-bold text-ink">마이페이지</h1>
       </div>
       <SectionCard>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -707,7 +707,7 @@ function CompanyDashboard({ companyState, companyStats }: { companyState: Compan
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-black text-ink">{companyState.companyName}</h2>
+              <h2 className="text-xl font-bold text-ink">{companyState.companyName}</h2>
               <Badge label={mockState.verifyStatus} tone={verifyTone(mockState.verifyStatus)} />
             </div>
             <p className="mt-2 text-sm text-muted">
@@ -734,7 +734,7 @@ function CompanyDashboard({ companyState, companyStats }: { companyState: Compan
       <SectionCard>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-black text-ink">모집 공고 등록</h2>
+            <h2 className="text-lg font-bold text-ink">모집 공고 등록</h2>
             <p className="mt-1 text-sm text-muted">등록할 모집 유형을 선택하세요.</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -795,7 +795,7 @@ function CompanyProfileRegistrationLinks() {
 function RecentActivity({ items }: { items: Array<{ id: string; at: string; label: string }> }) {
   return (
     <SectionCard>
-      <h2 className="text-lg font-black text-ink">최근 활동</h2>
+      <h2 className="text-lg font-bold text-ink">최근 활동</h2>
       {items.length > 0 ? (
         <ol className="mt-4 divide-y divide-line">
           {items.map((item) => (
@@ -902,7 +902,7 @@ function ProfilePage({ profileState, setProfileState }: { profileState: ProfileS
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-black text-ink">{currentProfile.title}</h2>
+              <h2 className="text-xl font-bold text-ink">{currentProfile.title}</h2>
               <Badge label={profileState.isPublic ? "공개중" : "비공개"} tone={profileState.isPublic ? "success" : "muted"} />
             </div>
             <p className="mt-2 text-sm text-muted">
@@ -919,7 +919,7 @@ function ProfilePage({ profileState, setProfileState }: { profileState: ProfileS
         </div>
       </SectionCard>
       <SectionCard>
-        <h2 className="text-lg font-black text-ink">상태 설정</h2>
+        <h2 className="text-lg font-bold text-ink">상태 설정</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <Toggle checked={profileState.isPublic} label={profileState.isPublic ? "공개" : "비공개"} onChange={(checked) => setProfileState((current) => ({ ...current, isPublic: checked }))} />
           <Select
@@ -987,7 +987,7 @@ function PortfolioPage({ portfolioState, setPortfolioState }: { portfolioState: 
     <div className="space-y-5">
       <SectionCard>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-black text-ink">이미지</h2>
+          <h2 className="text-lg font-bold text-ink">이미지</h2>
           <Button
             variant="outline"
             leftIcon={<Upload aria-hidden className="h-4 w-4" />}
@@ -1038,7 +1038,7 @@ function PortfolioPage({ portfolioState, setPortfolioState }: { portfolioState: 
         )}
       </SectionCard>
       <SectionCard>
-        <h2 className="text-lg font-black text-ink">링크</h2>
+        <h2 className="text-lg font-bold text-ink">링크</h2>
         <div className="mt-4 flex gap-2">
           <Input label="링크 추가" value={newLink} onChange={(event) => setNewLink(event.target.value)} placeholder="https://" className="min-w-0" />
           <Button
@@ -1271,7 +1271,7 @@ function ProductsPage({
                 </div>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="truncate text-lg font-black text-ink">{product.name}</h2>
+                    <h2 className="truncate text-lg font-bold text-ink">{product.name}</h2>
                     <Badge label={status} />
                   </div>
                   <p className="mt-2 text-sm text-muted">{product.category}</p>
@@ -1376,7 +1376,7 @@ function PaymentsPage({ payments, kind }: { payments: PaymentRecord[]; kind: Acc
           <div className="space-y-2 text-sm">
             <p className="font-bold text-ink">{selected.productName}</p>
             <p className="text-muted">{formatDate(selected.paidAt)}</p>
-            <p className="text-lg font-black text-ink">{formatKrw(selected.amount)}</p>
+            <p className="text-lg font-bold text-ink">{formatKrw(selected.amount)}</p>
           </div>
         ) : null}
       </Modal>
@@ -1399,7 +1399,7 @@ function AccountPage({ accountState, setAccountState, kind }: { accountState: Ac
   return (
     <div className="space-y-5">
       <SectionCard>
-        <h2 className="text-lg font-black text-ink">기본 정보</h2>
+        <h2 className="text-lg font-bold text-ink">기본 정보</h2>
         <p className="mt-1 text-sm text-muted">비밀번호 확인 게이트는 데모에서 즉시 통과됩니다.</p>
         <form onSubmit={save} className="mt-5 grid gap-4 md:grid-cols-2">
           <Input label="이메일" value={draft.email} onChange={(event) => setDraft((current) => ({ ...current, email: event.target.value }))} />
@@ -1505,7 +1505,7 @@ function VerificationPage() {
       </SectionCard>
       {mockState.verifyStatus === "반려" ? <StatusBanner tone="danger" title="서류가 반려되었습니다">회사명·대표자·사업자번호가 제출 서류와 일치하지 않습니다.</StatusBanner> : null}
       <SectionCard>
-        <h2 className="text-lg font-black text-ink">제출 서류</h2>
+        <h2 className="text-lg font-bold text-ink">제출 서류</h2>
         <p className="mt-2 text-sm text-muted">최근 3개월 이내 발급, 회사명·대표자·사업자번호 일치 필요. 사업자가 없는 개인 의뢰자는 본인 명의 통장 사본으로 대체할 수 있습니다.</p>
         {mockState.verifyStatus !== "미인증" ? <p className="mt-3 text-sm font-semibold text-ink">사업자등록증명원.pdf (2026-07-03 제출)</p> : null}
         <div className="mt-5">
@@ -1691,7 +1691,7 @@ function ApplicantsPage({
   return (
     <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)_320px]">
       <SectionCard className="p-3">
-        <h2 className="px-1 text-sm font-black text-ink">내 공고</h2>
+        <h2 className="px-1 text-sm font-bold text-ink">내 공고</h2>
         <div className="mt-3 space-y-1">
           {myJobs.map((job) => (
             <button
@@ -1759,7 +1759,7 @@ function ApplicantDetail({ application, canPropose, onPropose }: { application: 
 
   return (
     <div>
-      <h2 className="text-lg font-black text-ink">지원 상세</h2>
+      <h2 className="text-lg font-bold text-ink">지원 상세</h2>
       <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted">{application.message || "저장된 지원 내용이 없습니다."}</p>
       <div className="mt-4 rounded-md bg-page p-3 text-sm">
         <p className="font-bold text-ink">{profile.title}</p>
@@ -1854,7 +1854,7 @@ function JumpPage({ myJobs, setMyJobs, jumpHistory, setJumpHistory }: { myJobs: 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-muted">보유 크레딧</p>
-            <p className="mt-1 text-3xl font-black text-ink">{mockState.jumpCredits}건</p>
+            <p className="mt-1 text-3xl font-bold text-ink">{mockState.jumpCredits}건</p>
           </div>
           <Link href="/services/order/jump" className={linkPrimaryClass}>
             크레딧 구매

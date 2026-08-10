@@ -17,11 +17,11 @@ export function HomeAuthBox() {
       <div className="mt-4 grid grid-cols-2 gap-2">
         <div className="rounded-md bg-page p-3">
           <p className="text-xs text-muted">{isCompany ? "진행 공고" : "지원"}</p>
-          <p className="mt-1 text-xl font-black text-ink">{isCompany ? 6 : 3}건</p>
+          <p className="mt-1 text-xl font-bold text-ink">{isCompany ? 6 : 3}건</p>
         </div>
         <div className="rounded-md bg-page p-3">
           <p className="text-xs text-muted">{isCompany ? "지원자" : "스크랩"}</p>
-          <p className="mt-1 text-xl font-black text-ink">{isCompany ? 28 : 8}건</p>
+          <p className="mt-1 text-xl font-bold text-ink">{isCompany ? 28 : 8}건</p>
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">

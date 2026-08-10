@@ -62,7 +62,7 @@ export default function EditorJobDetailPage({ params }: EditorJobDetailProps) {
         <article className="min-w-0 space-y-6">
           <div className="space-y-3">
             <p className="text-sm text-muted">{job.companyName}</p>
-            <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{job.title}</h1>
+            <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{job.title}</h1>
             <div className="flex flex-wrap items-center gap-2">
               {job.isPremium ? <Badge label="프리미엄" /> : null}
               {closed ? <Badge label="마감" /> : <Badge label={formatJobDeadline(job)} />}

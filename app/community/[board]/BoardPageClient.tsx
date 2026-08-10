@@ -84,7 +84,7 @@ export function BoardPageClient({ board }: { board: BoardKey }) {
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-black text-ink">{boardLabels[board]}</h1>
+            <h1 className="text-2xl font-bold text-ink">{boardLabels[board]}</h1>
             <p className="mt-1 text-sm text-muted">총 {boardPosts.length}건</p>
           </div>
           <Button onClick={write} leftIcon={<Edit3 aria-hidden className="h-4 w-4" />}>
