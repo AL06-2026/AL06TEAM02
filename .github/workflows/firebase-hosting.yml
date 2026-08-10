@@ -1,0 +1,56 @@
+name: Deploy to Firebase Hosting
+
+# main이 갱신되면 검증 후 Firebase Hosting(al06team2)에 배포합니다.
+# 수동 실행(workflow_dispatch)도 가능합니다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 배포가 겹치지 않도록 main 기준으로 하나씩만 실행합니다.
+concurrency:
+  group: firebase-hosting-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 린트
+        run: npm run lint
+
+      - name: 정적 빌드
+        run: npm run build
+
+      # 시크릿이 없으면 배포 단계를 건너뜁니다.
+      # (등록 전에도 워크플로가 빨간불로 남지 않게 하기 위함)
+      - name: 배포 자격증명 확인
+        id: check
+        env:
+          SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AL06TEAM2 }}
+        run: |
+          if [ -z "$SERVICE_ACCOUNT" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT_AL06TEAM2 시크릿이 없어 배포를 건너뜁니다. 저장소 Settings > Secrets and variables > Actions 에 등록하세요."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Firebase Hosting 배포
+        if: steps.check.outputs.ready == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AL06TEAM2 }}
+          projectId: al06team2
+          channelId: live
