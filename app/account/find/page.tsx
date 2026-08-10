@@ -24,7 +24,7 @@ export default function AccountFindPage() {
   return (
     <div className="mx-auto max-w-[520px] space-y-6">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">계정 찾기</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">계정 찾기</h1>
         <p className="mt-2 text-sm text-muted">데모에서는 마스킹 결과만 표시합니다.</p>
       </div>
 

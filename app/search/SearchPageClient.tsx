@@ -87,7 +87,7 @@ export function SearchPageClient() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-ink">{q ? `"${q}" 검색 결과 총 ${total}건` : "통합 검색"}</h1>
+        <h1 className="text-2xl font-bold text-ink">{q ? `"${q}" 검색 결과 총 ${total}건` : "통합 검색"}</h1>
         <p className="mt-1 text-sm text-muted">모집, 프로필, 커뮤니티, 스토어 결과를 함께 확인합니다.</p>
       </div>
 

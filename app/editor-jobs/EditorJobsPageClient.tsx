@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { Filter } from "lucide-react";
 import { EditorJobFilterBox } from "@/components/editor-jobs";
 import { JOB_LIST_GRID_CLASS, JobCard, JobRow } from "@/components/jobs";
-import { SideBar } from "@/components/layout";
 import { AppliedFilterChips, type AppliedFilterChip } from "@/components/shared/AppliedFilterChips";
 import { SortSelect } from "@/components/shared/SortSelect";
 import { EmptyState, Pagination } from "@/components/ui";
@@ -59,15 +58,13 @@ export function EditorJobsPageClient() {
   const normalMobile = mobilePage.items.filter((job) => !job.isPremium);
 
   return (
-    <div className="lg:flex lg:gap-6">
-      <div className="hidden lg:block">
-        <SideBar />
-      </div>
-      <div className="min-w-0 flex-1 space-y-5">
+    <div className="space-y-6">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-black text-ink">편집자 모집</h1>
-            <p className="mt-1 text-sm text-muted">총 {desktopPage.totalItems}건</p>
+            <h1 className="text-[28px] font-bold tracking-[-0.03em] text-ink">편집자 모집</h1>
+            <p className="mt-1 text-sm text-muted">
+            총 <span className="font-semibold tabular-nums text-ink">{desktopPage.totalItems}</span>건
+          </p>
           </div>
           <Link href="/editor-jobs/search" className="inline-flex h-10 items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink shadow-card lg:hidden">
             <Filter aria-hidden className="h-4 w-4" />
@@ -75,9 +72,14 @@ export function EditorJobsPageClient() {
           </Link>
         </div>
 
-        <div className="hidden lg:block">
-          <EditorJobFilterBox searchParams={currentSearchParams} regions={regionOptions(items)} />
-        </div>
+        <details className="group hidden lg:block">
+          <summary className="inline-flex h-10 w-auto cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold text-ink shadow-[0_1px_2px_rgba(16,24,40,.04)] transition-colors hover:bg-page">
+            상세 필터
+          </summary>
+          <div className="mt-3 animate-fade-up">
+            <EditorJobFilterBox searchParams={currentSearchParams} regions={regionOptions(items)} />
+          </div>
+        </details>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <AppliedFilterChips items={chips} className="flex min-w-0 flex-1 flex-wrap gap-2" />
@@ -122,7 +124,6 @@ export function EditorJobsPageClient() {
           <div className="lg:hidden">
             <Pagination totalPages={mobilePage.totalPages} currentPage={mobilePage.page} />
           </div>
-        </div>
       </div>
     </div>
   );

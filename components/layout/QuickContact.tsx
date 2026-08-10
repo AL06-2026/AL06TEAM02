@@ -24,14 +24,14 @@ export function QuickContact() {
   return (
     <div className={cn("fixed right-6 z-sticky hidden transition-[bottom] lg:block", footerVisible ? "bottom-28" : "bottom-6")}>
       {open ? (
-        <div className="mb-3 w-64 rounded-md border border-line bg-surface p-4 shadow-modal">
+        <div className="mb-3 w-64 animate-fade-up rounded-md border border-line bg-surface p-4 shadow-modal">
           <div className="flex items-center justify-between">
             <p className="text-sm font-bold text-ink">빠른 문의</p>
             <button
               type="button"
               aria-label="빠른 문의 닫기"
               onClick={() => setOpen(false)}
-              className="flex h-7 w-7 items-center justify-center rounded-sm text-muted hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <X aria-hidden className="h-4 w-4" />
             </button>
@@ -51,7 +51,7 @@ export function QuickContact() {
         type="button"
         aria-label="빠른 문의 열기"
         onClick={() => setOpen((value) => !value)}
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-modal transition hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-modal transition-transform duration-200 ease-out hover:scale-105 hover:bg-primary-dark active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         <MessageCircle aria-hidden className="h-6 w-6" />
       </button>

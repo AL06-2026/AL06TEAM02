@@ -67,7 +67,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="min-h-svh bg-page text-ink lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
       <aside className="bg-ink text-white lg:sticky lg:top-0 lg:h-svh">
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
-          <Link href="/admin" className="text-lg font-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <Link href="/admin" className="text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
             CLIPBee 관리자
           </Link>
           <Badge label={String(pendingTotal)} tone="warning" />
@@ -85,8 +85,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "flex h-10 items-center gap-2 rounded-sm px-3 text-sm font-semibold transition",
-                      active ? "bg-white text-ink" : "text-white/70 hover:bg-white/10 hover:text-white",
+                      "flex h-10 items-center gap-2 rounded-[10px] px-3 text-sm font-semibold transition-colors duration-200 ease-out",
+                      active ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,.25)]" : "text-white/70 hover:bg-white/10 hover:text-white",
                     )}
                   >
                     <Icon aria-hidden className="h-4 w-4" />
@@ -116,11 +116,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <Bell aria-hidden className="h-4 w-4 text-warning" />
                 심사대기 {pendingTotal}
               </span>
-              <span className="rounded-sm bg-page px-3 py-1.5 text-ink">관리자님</span>
+              <span className="rounded-full bg-page px-3.5 py-1.5 text-ink ring-1 ring-inset ring-line">관리자님</span>
             </div>
           </div>
         </header>
-        <main className="px-5 py-6">{children}</main>
+        <main className="animate-fade-in px-5 py-7" key={pathname}>{children}</main>
       </div>
     </div>
   );

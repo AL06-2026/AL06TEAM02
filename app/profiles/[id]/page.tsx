@@ -74,12 +74,12 @@ export default function ProfileDetailPage({ params }: ProfileDetailProps) {
                   <Badge label={profile.status} />
                   {profile.isRecommended ? <Badge label="추천" /> : null}
                 </div>
-                <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{profile.title}</h1>
+                <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{profile.title}</h1>
                 <p className="mt-2 text-sm text-muted">
                   {profile.maskedName} · {profile.gender ? `${profile.gender} · ` : ""}
                   {age} · {profile.region}
                 </p>
-                <p className="mt-2 text-lg font-black text-ink">희망 단가: {profile.desiredPay}</p>
+                <p className="mt-2 text-lg font-bold text-ink">희망 단가: {profile.desiredPay}</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -151,7 +151,7 @@ export default function ProfileDetailPage({ params }: ProfileDetailProps) {
                       allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                     />
-                    <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/60 p-2 text-white">
+                    <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-ink/60 backdrop-blur-sm p-2 text-white">
                       <Play aria-hidden className="h-4 w-4" />
                     </div>
                   </div>

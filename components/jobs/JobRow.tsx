@@ -24,7 +24,7 @@ interface JobRowProps {
   basePath?: string;
 }
 
-export const JOB_LIST_GRID_CLASS = "grid-cols-[1.05fr_2.9fr_1.3fr_0.75fr_0.9fr_0.7fr_0.75fr]";
+export const JOB_LIST_GRID_CLASS = "grid-cols-[1.35fr_2.6fr_1.25fr_0.75fr_0.9fr_0.7fr_0.75fr]";
 
 function formatJobDeadline(job: Pick<JobRowData, "deadlineType" | "deadline">) {
   if (job.deadlineType !== "마감일") return job.deadlineType;
@@ -42,18 +42,18 @@ export function JobRow({ job, basePath = "/jobs" }: JobRowProps) {
     <Link
       href={`${basePath}/${job.id}`}
       className={cn(
-        "grid min-h-14 items-center gap-3 border-b border-line px-3 py-2 text-sm transition hover:bg-page",
+        "group grid min-h-14 items-center gap-3 border-b border-line px-3 py-2 text-sm transition-colors duration-150 hover:bg-page",
         JOB_LIST_GRID_CLASS,
         closed && "text-muted opacity-60",
       )}
     >
       <div className={cn("truncate", job.isPremium && "font-bold text-ink")}>
         <div className="flex items-center gap-1.5">
-          {job.isPremium ? <Badge label="프리미엄" /> : null}
+          {job.isPremium ? <Badge label="프리미엄" className="px-2 text-[11px]" /> : null}
           <span className="truncate">{job.companyName}</span>
         </div>
       </div>
-      <span className="min-w-0 truncate font-semibold text-ink">{job.title}</span>
+      <span className="min-w-0 truncate font-semibold text-ink transition-colors duration-150 group-hover:text-primary">{job.title}</span>
       <div className="flex min-w-0 flex-nowrap items-center gap-1.5 overflow-hidden">
         <Badge label={job.category} className="min-w-0 truncate" />
         {optionCount > 0 ? <Badge label={`+${optionCount}`} tone="muted" className="shrink-0" /> : null}

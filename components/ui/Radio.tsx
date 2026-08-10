@@ -14,8 +14,8 @@ export function Radio({ label, helperText, card = false, className, id, checked,
     <label
       className={cn(
         "flex cursor-pointer items-start gap-2 text-sm text-ink",
-        card && "rounded-md border border-line bg-surface p-3 shadow-card transition hover:border-primary",
-        card && checked && "border-primary bg-primary-soft",
+        card && "rounded-md border border-line bg-surface p-3.5 shadow-card transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-line-strong hover:shadow-hover",
+        card && checked && "border-primary bg-primary-soft ring-1 ring-inset ring-primary/25 hover:border-primary",
         className,
       )}
     >
@@ -23,7 +23,7 @@ export function Radio({ label, helperText, card = false, className, id, checked,
         id={radioId}
         type="radio"
         checked={checked}
-        className="mt-0.5 h-4 w-4 border-line text-primary focus:ring-2 focus:ring-primary/25 focus:ring-offset-2"
+        className="mt-0.5 h-[18px] w-[18px] border-line-strong text-primary transition focus:ring-4 focus:ring-primary/[.12] focus:ring-offset-0"
         {...props}
       />
       <span>

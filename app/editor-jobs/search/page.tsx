@@ -12,7 +12,7 @@ export default function EditorJobsSearchPage() {
     <form action="/editor-jobs" className="mx-auto max-w-2xl pb-20">
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-black text-ink">편집자 모집 상세검색</h1>
+          <h1 className="text-2xl font-bold text-ink">편집자 모집 상세검색</h1>
           <p className="mt-1 text-sm text-muted">편집 분야와 사용 가능한 툴을 선택해 공고를 좁혀보세요.</p>
         </div>
 

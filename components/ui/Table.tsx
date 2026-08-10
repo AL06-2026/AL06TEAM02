@@ -19,7 +19,7 @@ export function Table<T>({ columns, rows, getRowKey, className }: TableProps<T>)
   return (
     <div className={cn("overflow-hidden rounded-md border border-line bg-surface", className)}>
       <table className="hidden w-full border-collapse md:table">
-        <thead className="bg-page text-left text-[13px] font-semibold text-muted">
+        <thead className="border-b border-line bg-page text-left text-xs font-semibold uppercase tracking-wide text-muted">
           <tr>
             {columns.map((column) => (
               <th key={column.key} className={cn("px-4 py-3", column.className)}>
@@ -30,7 +30,7 @@ export function Table<T>({ columns, rows, getRowKey, className }: TableProps<T>)
         </thead>
         <tbody className="divide-y divide-line text-sm text-ink">
           {rows.map((row, index) => (
-            <tr key={getRowKey(row, index)} className="h-12 transition hover:bg-page">
+            <tr key={getRowKey(row, index)} className="h-[52px] transition-colors duration-150 hover:bg-page">
               {columns.map((column) => (
                 <td key={column.key} className={cn("px-4 py-3", column.className)}>
                   {column.render(row)}

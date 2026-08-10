@@ -5,7 +5,7 @@ export default function NotFound() {
     <section className="flex min-h-[420px] flex-col items-center justify-center px-4 text-center">
       <Link
         href="/"
-        className="text-2xl font-black text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className="text-2xl font-bold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         CLIPBee
       </Link>

@@ -56,8 +56,8 @@ function ToastViewport({ items }: { items: ToastItem[] }) {
           key={item.id}
           role="status"
           className={cn(
-            "flex min-h-11 w-full max-w-sm items-center gap-2 rounded-md border bg-surface px-4 py-3 text-sm font-semibold shadow-modal",
-            item.type === "success" ? "border-success-soft text-success" : "border-danger-soft text-danger",
+            "flex min-h-11 w-full max-w-sm animate-fade-up items-center gap-2 rounded-md border bg-surface px-4 py-3 text-sm font-semibold shadow-modal",
+            item.type === "success" ? "border-success/20 text-success" : "border-danger/20 text-danger",
           )}
         >
           {item.type === "success" ? (

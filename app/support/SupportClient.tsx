@@ -68,7 +68,7 @@ export function SupportClient() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-black text-ink max-md:text-2xl">고객센터</h1>
+        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">고객센터</h1>
         <p className="mt-2 text-sm text-muted">자주 묻는 질문을 확인하고 필요한 문의를 접수합니다.</p>
       </div>
 
@@ -97,7 +97,7 @@ export function SupportClient() {
       </section>
 
       <section className="rounded-md border border-line bg-surface p-5 shadow-card">
-        <h2 className="text-xl font-black text-ink">1:1 문의</h2>
+        <h2 className="text-xl font-bold text-ink">1:1 문의</h2>
         <form onSubmit={submit} className="mt-5 grid gap-4 md:grid-cols-2">
           <Select name="type" label="문의유형" required options={["회원", "공고", "결제", "스토어", "신고", "기타"].map((item) => ({ label: item, value: item }))} />
           <Input name="email" label="이메일" type="email" required placeholder="reply@example.kr" />
@@ -119,7 +119,7 @@ function InfoPanel({ icon, title, lines }: { icon: ReactNode; title: string; lin
     <section className="rounded-md border border-line bg-surface p-4 shadow-card">
       <div className="flex items-center gap-2 text-primary">
         {icon}
-        <h2 className="text-base font-black text-ink">{title}</h2>
+        <h2 className="text-base font-bold text-ink">{title}</h2>
       </div>
       <div className="mt-3 space-y-1 text-sm text-muted">
         {lines.map((line) => (

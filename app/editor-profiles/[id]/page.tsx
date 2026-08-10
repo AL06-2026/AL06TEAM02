@@ -67,11 +67,11 @@ export default function EditorProfileDetailPage({ params }: EditorProfileDetailP
                   <Badge label={profile.status} />
                   {profile.isRecommended ? <Badge label="추천" /> : null}
                 </div>
-                <h1 className="text-3xl font-black leading-tight text-ink max-md:text-2xl">{profile.title}</h1>
+                <h1 className="text-3xl font-bold leading-tight text-ink max-md:text-2xl">{profile.title}</h1>
                 <p className="mt-2 text-sm text-muted">
                   {profile.maskedName} · {profile.gender ? `${profile.gender} · ` : ""}{age} · {profile.region}
                 </p>
-                <p className="mt-2 text-lg font-black text-ink">희망 단가: {profile.desiredPay}</p>
+                <p className="mt-2 text-lg font-bold text-ink">희망 단가: {profile.desiredPay}</p>
               </div>
             </div>
             <ProfileReportButton />

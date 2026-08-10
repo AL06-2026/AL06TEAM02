@@ -31,12 +31,12 @@ export function Accordion({ items, className }: AccordionProps) {
               onClick={() =>
                 setOpenItems((current) => current.map((value, itemIndex) => (itemIndex === index ? !value : value)))
               }
-              className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-ink hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
+              className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-semibold text-ink transition-colors hover:bg-page focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
             >
               {item.title}
-              <ChevronDown aria-hidden className={cn("h-4 w-4 text-muted transition", open && "rotate-180")} />
+              <ChevronDown aria-hidden className={cn("h-4 w-4 text-muted transition-transform duration-200 ease-out", open && "rotate-180")} />
             </button>
-            {open ? <div className="px-4 pb-4 text-sm text-muted">{item.content}</div> : null}
+            {open ? <div className="animate-fade-up px-4 pb-4 text-sm leading-relaxed text-muted">{item.content}</div> : null}
           </div>
         );
       })}
