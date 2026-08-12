@@ -1,120 +1,87 @@
-# CLIPBee
+# CLIPBee — 촬영 분야 전용 인재 매칭 플랫폼
 
-촬영·편집 의뢰자와 촬영자·촬영팀·편집자를 연결하는 구인구직 플랫폼 데모.
-Next.js(App Router) + TypeScript + Tailwind, **백엔드 없이 샘플 데이터 + localStorage**로 전 기능을 시연한다.
+AI 부트캠프 6기 **2팀** 프로젝트입니다. 영상 편집자 매칭 서비스인 편집몬(editmon.com)의 공개 기능 구조를 분석해, **촬영 분야에 특화한 플랫폼**으로 재구성했습니다.
 
-## 팀원 온보딩 (Mac · Windows 공통)
+## 프로젝트 성격
 
-Docker를 쓰면 OS 상관없이 동일하게 동작한다. **개발만 할 사람은 1~2단계까지만 하면 된다.**
+기존 서비스의 정보 구조와 사용자 흐름을 조사·분석한 뒤, 그 결과를 자체 제품 요구사항으로 재설계한 벤치마킹 기반 프로젝트입니다. 조사 방식과 근거 캡처는 `docs/PRD.MD`에 정리되어 있습니다.
 
-### 1. 준비 (처음 한 번)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) 설치 후 실행
-- 레포 클론 → `develop` 브랜치 체크아웃
+> 편집몬의 로고·이미지·문구·게시글 원문·사업자 정보는 복제하지 않습니다. (`AGENTS.md` 금지 규정)
 
-### 2. 개발 서버 — 원클릭 (start = 켜기 / stop = 끄기)
+## 역할 모델
 
-명령어 칠 필요 없이 **파일 더블클릭**:
-- **Windows**: `start.bat` 더블클릭 → 서버 뜨고 브라우저 자동 열림 / 끌 때 `stop.bat`
-- **Mac**: `start.command` 더블클릭 (처음 한 번은 우클릭 → 열기) / 끌 때 `stop.command`
-- 첫 실행이 곧 환경 셋업(의존성 설치)이라 몇 분 걸리고, 그다음부턴 빠르다.
+인증은 백엔드 없이 `lib/auth-context.tsx`의 역할 스위처로 시뮬레이션합니다. 역할은 5종입니다.
 
-> 첫 실행은 의존성 설치로 몇 분 걸린다(그 다음부턴 빠름). Docker Desktop이 실행 중이어야 한다.
+`guest` · `personal` · `company-unverified` · `company-verified` · `admin`
 
-명령어로 하고 싶으면:
+지원·스크랩·승인·결제 같은 쓰기 동작은 localStorage 기반으로 동작합니다.
+
+## 기술 스택
+
+Next.js 14 (App Router) · TypeScript · Tailwind CSS · lucide-react · Firebase Hosting · Docker
+
+백엔드·DB·외부 API·의존성 추가는 팀 합의 전까지 금지되어 있습니다.
+
+## 실행 방법
+
 ```bash
-docker compose up          # http://localhost:5173
-docker compose down        # 종료
+npm install
 ```
-- 코드를 고치면 자동 반영(HMR). Mac/Windows 완전 동일.
-- **좌하단 블루 원형 버튼 = 데모 역할 스위처** (아래 참고)
 
-### 3. GitHub 반영 (모든 팀원)
-작업 브랜치는 항상 최신 `develop`에서 만든다.
 ```bash
-git switch -c 이름/작업명     # develop에서 분기
-# ... 작업 ...
-git add -A && git commit -m "feat: ..."
-git push origin 이름/작업명   # → GitHub에서 develop으로 PR
+npm run dev
 ```
-팀원은 여기까지만 하면 된다. **배포는 신경 쓸 필요 없다.**
 
-### 4. 배포 (팀장 전담)
-배포 대상: **https://al06team2.web.app**
+Windows는 `start.bat`, macOS는 `start.command`로도 실행할 수 있습니다. (종료는 `stop.bat` / `stop.command`)
 
-- 배포는 팀장이 `develop → main` 승격 후 **한 번만** 한다. 팀원은 firebase 로그인·초대가 필요 없다.
-- 팀장 최초 1회만 로그인:
-  ```bash
-  docker compose exec web npx firebase login --no-localhost
-  #   → URL을 브라우저로 열어 로그인 → 인증 코드 붙여넣기 (컨테이너에 유지됨)
-  ```
-- 이후 배포는 한 줄:
-  ```bash
-  docker compose exec web npm run deploy
-  #   Mac: sh scripts/deploy.sh   ·   Windows: powershell scripts/deploy.ps1
-  ```
+검증 명령 — 변경 범위에 맞춰 반드시 확인합니다.
 
-> npm만 쓰고 싶으면(도커 없이): `npm install && npm run dev` → localhost:3000.
-
-## 시연 포인트
-
-- **좌하단 블루 원형 버튼 = 데모 역할 스위처**: 비회원 / 개인 / 기업(미인증) / 기업(인증) / 관리자를 즉시 전환. 열람권·자동점프 크레딧 mock 토글 포함
-- 역할별 시연 포인트:
-  - 기업(인증) + 열람권 ON → 촬영자·편집자 프로필 상세에서 연락처 열림 + 제안 보내기
-  - 관리자 → `/admin` 진입 가능 (다른 역할은 404), 공고/인증 승인·반려가 사용자 화면에 즉시 반영
-  - 촬영자·편집자 공고 등록(`/jobs/new`, `/editor-jobs/new`) → 심사중 → 관리자 승인 → 목록 노출까지 전 플로우 동작
-  - 촬영자·편집자 프로필 등록(`/profiles/new`, `/editor-profiles/new`)과 마이페이지 관리 흐름 동작
-
-## 협업 규칙 (요약)
-
-전체 규칙은 **[AGENTS.md](AGENTS.md)** — 작업 전 반드시 읽는 유일한 필수 문서.
-
-- 브랜치 3단 구조: `이름/작업명` → `develop`(통합 테스트) → `main`(안정판)
-- 작업 PR은 **develop**으로. main은 develop 승격 PR로만 갱신 (팀장 전담, 주 1회 이상)
-- 커밋: `feat:` `fix:` `docs:` 컨벤션
-- PR: 1기능 1PR, UI 변경 시 스크린샷(PC 1280/모바일 390) 필수, 사용한 AI 에이전트 표기
-- **공유 파일**(`components/ui`, `lib/types.ts`, `data/*` 등) 수정은 팀 채널 사전 공지
-- 새 데이터 필드/라우트/토큰은 코드보다 **문서 먼저 수정** (아래 표의 기준 문서)
-- 각자 다른 AI 에이전트 사용 OK — Codex/Cursor는 AGENTS.md 자동 인식, Claude Code는 CLAUDE.md가 연결, Gemini는 GEMINI.md에 `@AGENTS.md` 추가
-
-## 문서 안내 — 전부 읽지 마세요
-
-모든 작업에서 아래 문서를 전부 읽는 것이 아니라, 먼저 작업 성격을 판단한 뒤 필요한 문서만 추가로 확인합니다.
-
-| 등급 | 문서 | 언제 보나 |
-| --- | --- | --- |
-| **필수** | [AGENTS.md](AGENTS.md) | AI가 작업 중 반드시 지킬 실행 규칙 (문서 라우팅 포함) |
-| **기준** | [docs/project-rules.md](docs/project-rules.md) | 협업, 브랜치, PR, 승인, 병합 기준 |
-| **기준** | [docs/data-guide.md](docs/data-guide.md) | 역할, 데이터 이름, 상태값 기준 — 새 이름은 여기 먼저 추가 |
-| **기준** | [docs/design-system.md](docs/design-system.md) | 모든 화면이 따라야 할 최소 디자인 기준 |
-| **기준** | [docs/deploy-guide.md](docs/deploy-guide.md) | 실행, 검증, 터널 공유, 배포 기준 |
-| 참조 | [docs/architecture.md](docs/architecture.md) | 라우트/권한/플로우 추가·변경 시 — 코드보다 먼저 수정 |
-| 참조 | [docs/PRD.MD](docs/PRD.MD) | 기능 요구가 애매할 때 (최우선 기준) |
-| 참조 | [docs/reference/sample-data.md](docs/reference/sample-data.md) | 샘플 데이터 상세 명세 (사전은 data-guide) |
-| 참조 | [docs/reference/ui-components.md](docs/reference/ui-components.md) · [docs/reference/design.md](docs/reference/design.md) | 컴포넌트/토큰 상세 명세 |
-| 참조 | [docs/reference/wireframe.md](docs/reference/wireframe.md) · [docs/reference/mypage-design.md](docs/reference/mypage-design.md) · [docs/reference/admin-design.md](docs/reference/admin-design.md) | 2차 화면 구현 시 |
-| 참조 | [docs/reference/image-presets.md](docs/reference/image-presets.md) | 이미지 생성 담당자만 (72장 프롬프트/경로/alt 완비) |
-| 보관 | docs/archive/ | 구현 완료로 은퇴한 문서 (handoff, 기획 지침) |
-
-규칙: **코드를 바꿔서 문서와 어긋나면, 그 PR에서 문서도 같이 고친다.**
-
-## 남은 백로그 (분담 제안)
-
-| # | 작업 | 참조 문서 |
-| --- | --- | --- |
-| 1 | 이미지 72장 생성 → `public/images/presets/`에 배치 (넣으면 자동 표시됨) | image-presets.md |
-| 2 | 스토어 2차: 주문/결제/리뷰/찜 고도화 | PRD 11장, admin-design 3.5 |
-| 3 | 관리자 2차: 회원/결제·가격/배너 슬롯/카테고리 관리 | admin-design 4장 |
-| 4 | Kakao Map 실연동, 알림 고도화, Vercel 배포 | architecture 1장 |
-| 5 | 모바일 1px 가로 오버플로 미세 수정, 접근성 점검 | ui-components 5장 |
+```bash
+npm run build && npm run lint
+```
 
 ## 폴더 구조
 
 ```
-app/            라우트 (66개 page.tsx)
-components/     ui(공용 킷) · layout · shared · 도메인별
-data/           촬영·편집 모집/프로필, 상품, 게시글, 공지, 회원, 가격 샘플 데이터
-lib/            types · auth-context(역할 스위처) · policy(정책 상수) · filters · format
-docs/           설계 문서 (위 표 참조)
-public/images/  CLIPBee 브랜드 이미지와 이미지 프리셋
-output/         검증 스크린샷
+app/          Next.js App Router 라우트
+components/   공통 컴포넌트 (새로 만들기 전에 먼저 재사용할 것을 찾습니다)
+lib/          auth-context · policy 등 공통 로직
+data/         샘플 데이터
+scripts/      조사·수집 스크립트
+output/       Playwright 조사 캡처 산출물
+docs/         설계 문서
 ```
+
+미확정 정책 값은 하드코딩하지 않고 `lib/policy.ts` 상수만 사용합니다.
+
+## 문서
+
+| 문서 | 내용 |
+| --- | --- |
+| `AGENTS.md` | AI 실행 규칙 (`CLAUDE.md`가 이 문서를 참조) |
+| `docs/PRD.MD` | 제품 요구사항 — 기능이 애매하면 최우선 기준 |
+| `docs/architecture.md` | 라우트·권한·페이지 플로우 |
+| `docs/data-guide.md` | 역할·데이터 이름·상태값 사전 |
+| `docs/design-system.md` | 화면 디자인 기준 |
+| `docs/project-rules.md` | 협업·브랜치·PR·병합 기준 |
+| `docs/deploy-guide.md` | 실행·빌드·터널 공유·배포 기준 |
+
+새 라우트는 `docs/architecture.md` 3장에 먼저 추가한 뒤 구현합니다. 데이터 이름을 새로 만들 때는 코드보다 `docs/data-guide.md`의 공통 이름 사전을 먼저 거칩니다.
+
+## 브랜치
+
+기본 브랜치는 `main`이며, 총 15개 브랜치가 보존되어 있습니다. `develop`, `legacy/team2-base`, 개인 작업 브랜치(`junhyeong/*`, `student/*`), AI 작업 브랜치(`codex/*`)로 나뉩니다.
+
+```bash
+git branch -r
+```
+
+## 주의사항
+
+- lint 완화, `any` 남발, 빌드 에러 우회 설정은 그 자체로 리뷰 반려 사유입니다.
+- 팀원의 변경사항을 되돌리는 행위(`git checkout --`, force push)는 금지입니다.
+- 팀장이 PR 최종 병합을 담당합니다.
+
+---
+
+이 저장소는 6기 수료 자료를 보존하기 위한 아카이브 사본입니다. `.firebaserc`가 원본 팀의 Firebase 프로젝트(`al06team2`)를 가리키고 있어, 운영 환경을 덮어쓰지 않도록 `npm run deploy`는 실행하지 않았습니다.
